@@ -5,6 +5,7 @@ export default defineNuxtConfig({
     '@pinia/nuxt',
     '@nuxt/image',
     '@nuxt/ui',
+    'nuxt-echarts',
   ],
   devtools: { enabled: true },
   css: ['~/assets/css/main.css'],
