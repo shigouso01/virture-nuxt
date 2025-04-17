@@ -1,0 +1,43 @@
+@import "tailwindcss";
+@import "@nuxt/ui";
+
+@theme {
+  --color-primary: #030712;
+  --color-primary-50: #f9f6fe;
+  --color-primary-100: #f1eafd;
+  --color-primary-200: #e5d9fb;
+  --color-primary-300: #d1baf8;
+  --color-primary-400: #b58ef2;
+  --color-primary-500: #9963e9;
+  --color-primary-600: #8142db;
+  --color-primary-700: #7839cd;
+  --color-primary-800: #5e2c9d;
+  --color-primary-900: #4d257e;
+  --color-primary-950: #320f5c;
+
+  --max-width-screen-2xl: 1536px;
+}
+
+:root {
+  --ui-primary: var(--color-primary-700);
+}
+
+.dark {
+  --ui-primary: var(--color-primary-300);
+  --color-primary: var(--color-primary-300);
+}
+
+
+body {
+  padding-top: env(safe-area-inset-top); 
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+}
+
+a {
+  -webkit-touch-callout: none; /* Safari */
+  -webkit-user-select: none;   /* Chrome, Safari */
+  -moz-user-select: none;      /* Firefox */
+  -ms-user-select: none;       /* Edge, IE */
+  user-select: none; 
+}
