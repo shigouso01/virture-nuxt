@@ -1,8 +1,7 @@
 export default defineNuxtConfig({
-  modules: ['@nuxt/eslint'],
+  modules: ['@nuxt/eslint', '@nuxtjs/i18n'],
   devtools: { enabled: true },
   compatibilityDate: '2024-11-01',
-
   eslint: {
     config: {
       stylistic: {
@@ -10,5 +9,13 @@ export default defineNuxtConfig({
         semi: true,
       },
     },
+  },
+  i18n: {
+    vueI18n: '~/i18n.config.ts',
+    lazy: true,
+    strategy: 'no_prefix',
+    locales: ['es', 'en'],
+    defaultLocale: 'es',
+    bundle: { optimizeTranslationDirective: false },
   },
 });
