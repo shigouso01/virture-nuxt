@@ -1,5 +1,10 @@
 export default defineNuxtConfig({
-  modules: ['@nuxt/eslint', '@nuxtjs/i18n', '@pinia/nuxt'],
+  modules: [
+    '@nuxt/eslint',
+    '@nuxtjs/i18n',
+    '@pinia/nuxt',
+    '@nuxt/image',
+  ],
   devtools: { enabled: true },
   compatibilityDate: '2024-11-01',
   eslint: {
@@ -17,5 +22,8 @@ export default defineNuxtConfig({
     locales: ['es', 'en'],
     defaultLocale: 'es',
     bundle: { optimizeTranslationDirective: false },
+  },
+  image: {
+    provider: 'ipx',
   },
 });
