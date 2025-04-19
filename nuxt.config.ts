@@ -10,6 +10,13 @@ export default defineNuxtConfig({
   devtools: { enabled: true },
   css: ['~/assets/css/main.css'],
   compatibilityDate: '2024-11-01',
+  echarts: {
+    ssr: true,
+    renderer: ['canvas', 'svg'],
+    charts: ['BarChart', 'LineChart', 'PieChart'],
+    components: ['DatasetComponent', 'GridComponent', 'TooltipComponent', 'ToolboxComponent'],
+    features: ['LabelLayout', 'UniversalTransition'],
+  },
   eslint: {
     config: {
       stylistic: {
