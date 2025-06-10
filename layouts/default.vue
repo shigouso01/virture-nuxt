@@ -1,11 +1,13 @@
 <template>
   <div
-    class="flex grow h-full w-full min-h-screen"
+    class="flex grow justify-center h-full w-full min-h-screen"
   >
     <BaseSidebar />
-    <UContainer class="grid grid-cols-1 mt-4">
+    <main class="grid min-h-dvh grid-rows-[auto_1fr] grid-cols-1 w-full">
       <BaseHeader />
-      <slot />
-    </UContainer>
+      <UContainer class="pt-1 mt-2">
+        <slot />
+      </UContainer>
+    </main>
   </div>
 </template>

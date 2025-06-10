@@ -1,0 +1,24 @@
+{
+  "message": {
+    "login": {
+      "title": "Login",
+      "description": "Hola, Introduce tus datos para iniciar sesión en tu cuenta"
+    },
+    "buttons": {
+      "login": "Iniciar sesión"
+    },
+    "labels": {
+      "email": "Correo electrónico",
+      "password": "Contraseña"
+    },
+    "errors": {
+      "form": {
+        "required": "Este campo es obligatorio",
+        "invalid_email": "Por favor, introduce un correo electrónico válido, por ejemplo nombre{'@'}email.com",
+        "invalid_credentials": "Email o contraseña incorrectos",
+        "min_password": "La contraseña debe contener al menos 8 caracteres.",
+        "invalid_password": "La contraseña debe incluir al menos una letra mayúscula, una letra minúscula y un número."
+      }
+    }
+  }
+}

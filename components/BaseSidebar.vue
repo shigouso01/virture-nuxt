@@ -6,39 +6,49 @@ const items = ref<NavigationMenuItem[][]>([
     {
       label: 'Páginas',
       type: 'label',
+      value: 'pages',
     },
     {
       label: 'Dashboard',
       icon: 'i-fluent-data-area-24-regular',
       to: '/dashboard',
+      value: 'dashboard',
     },
     {
       label: 'Leads',
+      to: '/leads',
       icon: 'i-fluent-share-screen-person-overlay-24-regular',
+      value: 'leads',
     },
     {
       label: 'Asesores',
       icon: 'i-fluent-people-team-toolbox-24-regular',
+      value: 'brokers',
     },
     {
       label: 'Broker externo',
       icon: 'i-fluent-people-toolbox-16-regular',
+      value: 'external_broker',
     },
     {
       label: 'Asignación',
       icon: 'i-fluent-apps-list-detail-24-regular',
+      value: 'pages',
     },
     {
       label: 'Desarrollos inmobiliarios',
       icon: 'i-fluent-building-multiple-24-regular',
+      value: 'pages',
     },
     {
       label: 'Propiedades',
       icon: 'i-fluent-building-home-24-regular',
+      value: 'pages',
     },
     {
       label: 'Presentaciones',
       icon: 'i-fluent-share-screen-person-24-regular',
+      value: 'pages',
     },
   ],
   [
@@ -57,14 +67,22 @@ const items = ref<NavigationMenuItem[][]>([
     },
   ],
 ]);
+
+const sidebarStore = useSidebarStore();
+const position = computed(() => sidebarStore.settings.position);
+const route = useRoute();
+watch(route, () => {
+  sidebarStore.setOpen(false);
+});
 </script>
 
 <template>
   <div
-    class="hidden xl:flex h-screen sticky top-0 ring-0 p-4"
+    v-if="position === 'sticky'"
+    class="hidden xl:flex h-screen sticky top-0 ring-0 p-4 bg-(--ui-bg)"
   >
     <UCard
-      class="shadow max-w-64 bg-transparent dark:bg-(--ui-bg-elevated)/50"
+      class="shadow max-w-[264px] bg-transparent dark:bg-(--ui-bg-elevated)/50"
       :ui="{ body: 'h-full' }"
     >
       <aside class="h-full flex flex-col overflow-y-auto">
@@ -77,4 +95,28 @@ const items = ref<NavigationMenuItem[][]>([
       </aside>
     </UCard>
   </div>
+  <USlideover
+    v-model:open="sidebarStore.open"
+    side="left"
+    :ui="{ content: 'w-max' }"
+    aria-describedby=""
+    title="''"
+    description="''"
+  >
+    <template #content>
+      <UCard
+        class="max-w-[264px] ring-0"
+        :ui="{ body: 'h-full' }"
+      >
+        <aside class="h-full flex flex-col">
+          <UNavigationMenu
+            orientation="vertical"
+            :items="items"
+            :ui="{ list: 'flex flex-col gap-y-1.5', linkLabel: 'text-sm', link: 'min-h-11 cursor-pointer' }"
+          />
+          <UserMenu />
+        </aside>
+      </UCard>
+    </template>
+  </USlideover>
 </template>

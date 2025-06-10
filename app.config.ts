@@ -1,7 +1,7 @@
 export default defineAppConfig({
   ui: {
     container: {
-      base: 'w-full max-w-full mx-auto px-4 sm:px-6 lg:px-8',
+      base: 'w-full max-w-full mx-auto px-4 sm:px-6 lg:px-6',
     },
     navigationMenu: {
       slots: {
@@ -14,11 +14,35 @@ export default defineAppConfig({
     },
     card: {
       slots: {
-        root: 'rounded-2xl',
+        root: 'rounded-xl',
       },
     },
     colors: {
       primary: 'virture',
+    },
+    badge: {
+      compoundVariants: [
+        {
+          color: 'success',
+          variant: 'solid',
+          class: 'bg-(--ui-color-success-600)',
+        },
+      ],
+      slots: {
+        base: 'cursor-pointer',
+      },
+    },
+    button: {
+      slots: {
+        base: 'cursor-pointer',
+      },
+    },
+    formField: {
+      slots: {
+        root: 'group',
+        label: 'group-focus-within:text-primary group-[.invalid]:text-red-500',
+        error: ' xs',
+      },
     },
   },
 });
