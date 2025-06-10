@@ -8,12 +8,12 @@
       "login": "Login"
     },
     "labels": {
-      "email:": "Email",
+      "email": "Email",
       "password": "Password"
     },
     "errors": {
       "form": {
-        "required": "This data is required",  
+        "required": "This data is required",
         "invalid_email": "Please enter a valid email, for example name{'@'}email.com",
         "invalid_credentials": "Invalid email or password",
         "min_password": "The password must contain at least 8 characters.",

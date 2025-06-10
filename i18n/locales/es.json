@@ -1,7 +1,7 @@
 {
   "message": {
     "login": {
-      "title": "Login",
+      "title": "Iniciar sesión",
       "description": "Hola, Introduce tus datos para iniciar sesión en tu cuenta"
     },
     "buttons": {
