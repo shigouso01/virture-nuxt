@@ -40,7 +40,8 @@ export default defineAppConfig({
     formField: {
       slots: {
         root: 'group',
-        label: 'group-focus-within:text-primary',
+        label: 'group-focus-within:text-primary group-[.invalid]:text-red-500',
+        error: ' xs',
       },
     },
   },

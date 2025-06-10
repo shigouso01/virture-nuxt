@@ -7,6 +7,8 @@ defineProps<{
 
 const colorMode = useColorMode();
 const appConfig = useAppConfig();
+const user = useCurrentUser();
+const { logout } = useAuth();
 
 const colors = ['red', 'orange', 'amber', 'yellow', 'lime', 'green', 'emerald', 'teal', 'cyan', 'sky', 'blue', 'indigo', 'violet', 'purple', 'fuchsia', 'pink', 'rose'];
 const neutrals = ['slate', 'gray', 'zinc', 'neutral', 'stone'];
@@ -98,6 +100,10 @@ const items = computed<DropdownMenuItem[][]>(() => ([[{
 }], [{
   label: 'Log out',
   icon: 'i-lucide-log-out',
+  async onSelect(e) {
+    e.preventDefault();
+    await logout();
+  },
 }]]));
 </script>
 
@@ -110,7 +116,7 @@ const items = computed<DropdownMenuItem[][]>(() => ([[{
     <UButton
       v-bind="{
         avatar: { alt: 'Asael' },
-        label: collapsed ? undefined : 'Asael Tun Franco jahjasjasjasjasjas',
+        label: collapsed ? undefined : user?.email ?? '',
         trailingIcon: collapsed ? undefined : 'i-lucide-chevrons-up-down',
       }"
       color="neutral"
@@ -128,7 +134,7 @@ const items = computed<DropdownMenuItem[][]>(() => ([[{
           AN
         </span>
       </span>
-      <span class="truncate">Admin New Cognito</span>
+      <span class="truncate">{{ user?.email }}</span>
     </template>
     <template #chip-leading="{ item }">
       <span

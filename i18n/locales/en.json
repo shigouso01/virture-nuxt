@@ -1,0 +1,24 @@
+{
+  "message": {
+    "login": {
+      "title": "Login",
+      "description": "Hello, please enter your details to log in to your account"
+    },
+    "buttons": {
+      "login": "Login"
+    },
+    "labels": {
+      "email:": "Email",
+      "password": "Password"
+    },
+    "errors": {
+      "form": {
+        "required": "This data is required",  
+        "invalid_email": "Please enter a valid email, for example name{'@'}email.com",
+        "invalid_credentials": "Invalid email or password",
+        "min_password": "The password must contain at least 8 characters.",
+        "invalid_assword": "The password must include at least one uppercase letter, one lowercase letter, and one number."
+      }
+    }
+  }
+}
