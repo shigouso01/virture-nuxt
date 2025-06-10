@@ -44,11 +44,7 @@ const items = computed<NavigationMenuItem[][]>(() => {
           <ColorModeButton class="bg-transparent text-(--ui-text) group-hover:text-(--ui-text-highlighted) hover:text-(--ui-text-highlighted) hover:bg-transparent p-0 " />
         </template>
         <template #language>
-          <UButton
-            icon="i-fluent-local-language-24-regular"
-            class="p-0 text-(--ui-text) hover:text-(--ui-text-highlighted)"
-            variant="link"
-          />
+          <LocaleSelect />
         </template>
         <template #login>
           <UButton

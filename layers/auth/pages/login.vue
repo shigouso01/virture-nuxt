@@ -41,10 +41,10 @@ const onSubmitLogin = async () => {
       >
         <template #header>
           <h1 class="text-2xl text-center font-semibold">
-            Login
+            {{ t('message.login.title') }}
           </h1>
           <p class="text-center max-w-9/12 mx-auto">
-            Hola, Introduce tus datos para iniciar sesión en tu cuenta
+            {{ t('message.login.description') }}
           </p>
         </template>
         <UForm
@@ -56,7 +56,7 @@ const onSubmitLogin = async () => {
           <UFormField
             v-validate-input
             name="username"
-            :label="$t('message.labels.email')"
+            :label="t('message.labels.email')"
             :ui="{ label: 'group-focus-within:text-primary group-[.invalid]:text-red-500' }"
           >
             <UInput
@@ -69,7 +69,7 @@ const onSubmitLogin = async () => {
           </UFormField>
           <AuInputCustomPassword
             v-model="state.password"
-            :label="$t('message.labels.password')"
+            :label="t('message.labels.password')"
             :ui="{ base: 'px-4 py-3.5' }"
           />
           <UButton
@@ -77,7 +77,9 @@ const onSubmitLogin = async () => {
             type="submit"
             block
           >
-            <span class="font-medium">Iniciar sesión</span>
+            <span class="font-medium">
+              {{ t('message.buttons.login') }}
+            </span>
           </UButton>
         </UForm>
       </UCard>
