@@ -6,18 +6,27 @@ export default defineNuxtPlugin(() => {
       async onRequest({ options }) {
         if (isAuth) {
           const currentUser = useCurrentUser();
+          const auth = useAuth();
           const token = await currentUser.value?.getIdToken();
           options.headers.set('Authorization', token ? `Bearer ${token}` : '');
+          options.headers.set('x-workspace-identifier', auth.currentWorkspace?.idWorkspace ?? '');
         }
       },
     });
   };
   return {
     provide: {
-      // ofetech + baseurl
+      // sin auth, sin /api
       virtureFetch: createOFetch({ baseURL: config.baseURL, isAuth: false }),
-      // ofetech + baseurl + token
+
+      // con auth, sin /api
       virtureAuthFetch: createOFetch({ baseURL: config.baseURL, isAuth: true }),
+
+      // sin auth, con /api
+      virtureApiFetch: createOFetch({ baseURL: `${config.baseURL}/api`, isAuth: false }),
+
+      // con auth, con /api
+      virtureApiAuthFetch: createOFetch({ baseURL: `${config.baseURL}/api`, isAuth: true }),
     },
   };
 });

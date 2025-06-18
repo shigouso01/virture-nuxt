@@ -40,8 +40,50 @@ export default defineAppConfig({
     formField: {
       slots: {
         root: 'group',
-        label: 'group-focus-within:text-primary group-[.invalid]:text-red-500',
-        error: ' xs',
+        label: 'group-focus-within:text-primary group-[.invalid]:text-(--ui-error) group-[.opened]:text-primary',
+      },
+    },
+    table: {
+      slots: {
+        th: 'text-xs',
+      },
+    },
+    input: {
+      variants: {
+        size: {
+          xl: {
+            base: 'px-4 py-3',
+          },
+          lg: {
+            base: 'px-4 py-3',
+          },
+        },
+      },
+    },
+    select: {
+      slots: {
+        base: 'group-[.opened]:ring-primary group-[.opened]:ring-2 group-focus-within:ring-2 group-focus-within:ring-primary',
+      },
+      variants: {
+        size: {
+          xl: {
+            base: 'px-4 py-3',
+            item: 'text-sm',
+          },
+          lg: {
+            base: 'px-4 py-3',
+          },
+        },
+      },
+    },
+    dropdownMenu: {
+      variants: {
+        size: {
+          lg: {
+            label: 'px-3',
+            item: 'p-3',
+          },
+        },
       },
     },
   },

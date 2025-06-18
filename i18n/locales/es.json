@@ -5,11 +5,43 @@
       "description": "Hola, Introduce tus datos para iniciar sesión en tu cuenta"
     },
     "buttons": {
-      "login": "Iniciar sesión"
+      "login": "Login",
+      "add_broker": "Agregar asesor",
+      "add": "Agregar",
+      "details": "Detalles",
+      "reset_password": "Restablecer contraseña",
+      "edit": "Editar",
+      "update": "Actualizar",
+      "cancel": "Cancelar",
+      "delete": "Eliminar"
     },
     "labels": {
       "email": "Correo electrónico",
-      "password": "Contraseña"
+      "primary_email": "Correo principal",
+      "password": "Contraseña",
+      "search": "Buscar",
+      "actions": "Acciones",
+      "username": "Username",
+      "name": "Nombre",
+      "role": "Rol",
+      "phone": "Teléfono",
+      "confirmPassword": "Confirmar contraseña",
+      "spanish": "Español",
+      "english": "Inglés"
+    },
+    "tables": {
+      "headers": {
+        "name": "Nombre",
+        "phone": "Teléfono",
+        "email": "Correo electrónico",
+        "project": "Proyecto",
+        "prospects": "Prospectos",
+        "closed": "Finalizados",
+        "discarded": "Descartados",
+        "handled": "Atendidos",
+        "performance_percentage": "% de desempeño",
+        "role": "Rol"
+      }
     },
     "errors": {
       "form": {
@@ -17,7 +49,8 @@
         "invalid_email": "Por favor, introduce un correo electrónico válido, por ejemplo nombre{'@'}email.com",
         "invalid_credentials": "Email o contraseña incorrectos",
         "min_password": "La contraseña debe contener al menos 8 caracteres.",
-        "invalid_password": "La contraseña debe incluir al menos una letra mayúscula, una letra minúscula y un número."
+        "invalid_password": "La contraseña debe incluir al menos una letra mayúscula, una letra minúscula y un número.",
+        "invalid_username": "El nombre de usuario solo puede contener letras, números, _ o ."
       }
     }
   }

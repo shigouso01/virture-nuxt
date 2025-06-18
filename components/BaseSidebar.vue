@@ -23,6 +23,7 @@ const items = ref<NavigationMenuItem[][]>([
     {
       label: 'Asesores',
       icon: 'i-fluent-people-team-toolbox-24-regular',
+      to: '/brokers',
       value: 'brokers',
     },
     {

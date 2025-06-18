@@ -5,11 +5,43 @@
       "description": "Hello, please enter your details to log in to your account"
     },
     "buttons": {
-      "login": "Login"
+      "login": "Login",
+      "add_broker": "Add broker",
+      "add": "Add",
+      "details": "Details",
+      "reset_password": "Reset password",
+      "edit": "Edit",
+      "update": "Update",
+      "cancel": "Cancel",
+      "delete": "Delete"
     },
     "labels": {
       "email": "Email",
-      "password": "Password"
+      "primary_email": "Primary email",
+      "password": "Password",
+      "search": "Search",
+      "actions": "Actions",
+      "name": "Name",
+      "username": "Username",
+      "role": "Role",
+      "phone": "Phone",
+      "confirmPassword": "Confirm password",
+      "spanish": "Spanish",
+      "english": "English"
+    },
+    "tables": {
+      "headers": {
+        "name": "Name",
+        "phone": "Phone",
+        "email": "Email",
+        "project": "Project",
+        "prospects": "Prospects",
+        "closed": "Closed",
+        "discarded": "Discarded",
+        "handled": "Handled",
+        "performance_percentage": "% Performance",
+        "role": "Role"
+      }
     },
     "errors": {
       "form": {
@@ -17,7 +49,8 @@
         "invalid_email": "Please enter a valid email, for example name{'@'}email.com",
         "invalid_credentials": "Invalid email or password",
         "min_password": "The password must contain at least 8 characters.",
-        "invalid_assword": "The password must include at least one uppercase letter, one lowercase letter, and one number."
+        "invalid_password": "The password must include at least one uppercase letter, one lowercase letter, and one number.",
+        "invalid_username": "Username can only contain letters, numbers, underscores (_), or periods (.)"
       }
     }
   }
