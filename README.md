@@ -55,7 +55,7 @@ Seguimos el estándar de [Conventional Commits](https://www.conventionalcommits.
 ### Formato
 
 ```
-<type>[optional scope]: <description>
+<type>(<scope>): <description>
 
 [optional body]
 
@@ -73,10 +73,20 @@ Seguimos el estándar de [Conventional Commits](https://www.conventionalcommits.
 - `test`: Añadir o corregir tests
 - `chore`: Cambios en el proceso de build o herramientas auxiliares
 
+### Scope
+
+Como sugerencia el scope debe de ser el nombre del moduo, por ejemplo: 
+`auth`, `leads`, `users`, `brokers`, `dashboard`, `documents`, `home`.
+
+
 ### Ejemplo
 
-```
-feat(auth): Implementa autenticación con Google
+```bash
+# Con scope del módulo
+feat(auth): implementa autenticación con Google
+
+# Sin scope (también válido)
+feat: implementa nueva funcionalidad
 
 - Añade botón de login con Google
 - Implementa flujo de autenticación
@@ -140,3 +150,63 @@ La estructura está basada en la recomendación oficial de [Nuxt](https://nuxt.c
 - Soporte multiidioma
 - Traducciones dinámicas
 - Formateo de fechas y números según la localización
+
+## Estrategia de Ramificación
+
+Para mantener un desarrollo organizado y colaborativo, seguimos una estrategia de ramificación modular basada en Domain Driven Design, completamente integrada con Husky y Conventional Commits.
+
+### Estructura de Ramas
+
+```
+main (producción)
+├── dev (desarrollo principal)
+    ├── feature/auth (módulo de autenticación)
+    │   ├── task/auth/login-form
+    │   ├── task/auth/register-form
+    │   └── task/auth/password-reset
+    ├── feature/leads (módulo de leads)
+    │   ├── task/leads/lead-form
+    │   ├── task/leads/lead-list
+    │   └── task/leads/lead-details
+    └── feature/users (módulo de usuarios)
+        ├── task/users/user-profile
+        └── task/users/user-management
+```
+
+### Convención de Nomenclatura
+
+- **Ramas de módulos**: `feature/{modulo}` (ej: `feature/auth`)
+- **Ramas de tareas**: `task/{modulo}/{funcionalidad}` (ej: `task/auth/login-form`)
+- **Hotfixes**: `hotfix/{descripcion}` (ej: `hotfix/auth-bug`)
+- **Releases**: `release/{version}` (ej: `release/v1.0.0`)
+
+### Flujo de Trabajo
+
+1. **Desarrollo de tareas**: `task/{modulo}/{funcionalidad}` → `feature/{modulo}`
+2. **Integración de módulos**: `feature/{modulo}` → `dev`
+3. **Release a producción**: `dev` → `main`
+
+### Herramientas de Automatización
+
+- **Script de creación de ramas**: `./scripts/create-branch.sh`
+- **Validación automática**: GitHub Actions valida nomenclatura y commits
+- **Protección de ramas**: Configuración automática de reglas
+- **Git hooks**: Husky valida formato de commits y código
+
+### Uso del Script de Creación de Ramas
+
+```bash
+# Crear rama de módulo
+./scripts/create-branch.sh feature auth
+
+# Crear rama de tarea
+./scripts/create-branch.sh task auth login-form
+
+# Crear hotfix
+./scripts/create-branch.sh hotfix auth-bug
+
+# Ver ayuda
+./scripts/create-branch.sh --help
+```
+
+Para más detalles, consulta el archivo [BRANCH_STRATEGY.md](./BRANCH_STRATEGY.md).
