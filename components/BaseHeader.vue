@@ -23,6 +23,8 @@ const items = computed<NavigationMenuItem[][]>(() => {
       },
       {
         icon: 'i-fluent-local-language-24-regular',
+        slot: 'language',
+        class: 'px-0 py-0',
       },
       {
         icon: 'i-fluent-settings-24-regular',
@@ -48,10 +50,14 @@ const sidebarStore = useSidebarStore();
     >
       <UNavigationMenu
         :items="items"
+        content-orientation="vertical"
         class="w-full"
       >
         <template #color>
-          <ColorModeButton class="bg-transparent text-(--ui-text-dimmed) group-hover:text-(--ui-text-highlighted) hover:text-(--ui-text-highlighted) hover:bg-transparent p-0 " />
+          <ColorModeButton class="bg-transparent text-dimmed group-hover:text-highlighted hover:text-highlighted hover:bg-transparent p-0 " />
+        </template>
+        <template #language>
+          <LocaleSelect :ui="{ base: 'text-dimmed group-hover:text-highlighted' }" />
         </template>
         <template #settings>
           <HeaderItemSettings

@@ -91,8 +91,6 @@ const columnPinning = ref({
   left: ['select'],
   right: [],
 });
-
-const openModalLead = ref(false);
 </script>
 
 <template>
@@ -115,7 +113,6 @@ const openModalLead = ref(false);
             square
             class="rounded-full"
             :to="{ path: '/leads', query: { leadId: row.original._id } }"
-            @click="openModalLead = true"
           />
         </div>
       </template>
@@ -159,6 +156,6 @@ const openModalLead = ref(false);
       {{ table?.tableApi?.getFilteredSelectedRowModel().rows.length || 0 }} of
       {{ table?.tableApi?.getFilteredRowModel().rows.length || 0 }} row(s) selected.
     </div>
-    <LeadModalDetail v-model:open="openModalLead" />
+    <LeadModalDetail />
   </section>
 </template>

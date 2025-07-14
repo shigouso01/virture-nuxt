@@ -2,7 +2,7 @@ import type { Directive } from 'vue';
 
 export default {
   mounted(el: HTMLElement) {
-    const input = el.querySelector('input, textarea, select');
+    const input = el.querySelector('input, textarea, select, button');
 
     if (!input) return;
 
@@ -14,10 +14,12 @@ export default {
     // Observa cambios futuros en el atributo aria-invalid
     const observer = new MutationObserver(() => {
       const isInvalid = input.getAttribute('aria-invalid') === 'true';
+      const isOpened = input.getAttribute('data-state') === 'open';
       el.classList.toggle('invalid', isInvalid);
+      el.classList.toggle('opened', isOpened);
     });
 
-    observer.observe(input, { attributes: true, attributeFilter: ['aria-invalid'] });
+    observer.observe(input, { attributes: true, attributeFilter: ['aria-invalid', 'data-state'] });
 
     // Limpieza
     el._observer = observer;
