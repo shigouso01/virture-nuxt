@@ -29,5 +29,6 @@ const selectedLocale = computed({
     :search-input="false"
     icon="i-fluent-local-language-24-regular"
     variant="none"
+    class="group-focus-within:ring-0 group-[.opened]:ring-0"
   />
 </template>

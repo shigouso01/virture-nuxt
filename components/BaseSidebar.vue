@@ -44,6 +44,7 @@ const items = ref<NavigationMenuItem[][]>([
     {
       label: 'Propiedades',
       icon: 'i-fluent-building-home-24-regular',
+      to: '/properties',
       value: 'pages',
     },
     {

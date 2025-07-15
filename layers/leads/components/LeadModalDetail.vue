@@ -6,15 +6,15 @@ const open = ref<boolean>(false);
 const route = useRoute();
 const router = useRouter();
 
-watch(open, (newValue) => {
-  if (!newValue && route.query.leadId) router.push({ name: 'leads', query: {} });
+watch(open, (newValue, oldValue) => {
+  if (!newValue && oldValue && route.query.leadId) {
+    router.push({ name: 'leads', query: {} });
+  }
 });
 
-watchEffect(() => {
-  const leadId = route.query.leadId as string;
-  if (leadId) open.value = true;
-  else open.value = false;
-});
+watch(() => route.query.leadId, (leadId) => {
+  open.value = !!leadId;
+}, { immediate: true });
 
 const items: TabsItem[] = [
   {

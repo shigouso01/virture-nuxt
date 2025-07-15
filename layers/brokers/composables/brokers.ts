@@ -11,7 +11,7 @@ export const useBrokersStore = defineStore('brokersStore', () => {
   });
 
   const getBrokers = async (options?: OptionsRequest) => {
-    if (brokers.value.length > 0 && !options?.forceRequest) return brokers.value;
+    if ((brokers.value.length > 0 && !options?.forceRequest) || status.value === 'loading') return brokers.value;
     status.value = 'loading';
     try {
       const response = await $virtureApiAuthFetch<BrokersResponse>('/user?role=broker,admin,marketing');
@@ -24,6 +24,11 @@ export const useBrokersStore = defineStore('brokersStore', () => {
       handleFetchError(error);
     }
   };
+
+  const findBrokerById = (id: string | undefined): Broker | undefined => {
+    return brokers.value.find(broker => broker._id === id);
+  };
+
   const filteredBrokers = computed(() => {
     const searchTerm = query.value.search?.trim().toLowerCase();
     if (!searchTerm) return brokers.value;
@@ -40,5 +45,6 @@ export const useBrokersStore = defineStore('brokersStore', () => {
     query,
     getBrokers,
     status,
+    findBrokerById,
   };
 });

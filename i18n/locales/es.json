@@ -27,7 +27,16 @@
       "phone": "Teléfono",
       "confirmPassword": "Confirmar contraseña",
       "spanish": "Español",
-      "english": "Inglés"
+      "english": "Inglés",
+      "all": "Todos",
+      "Inactivo": "Inactivo",
+      "Activo": "Activo",
+      "Casa": "Casa",
+      "Oficina": "Oficina",
+      "Departamento": "Departamento",
+      "Terreno": "Terreno",
+      "status": "Estado",
+      "type": "Tipo"
     },
     "tables": {
       "headers": {
@@ -40,7 +49,23 @@
         "discarded": "Descartados",
         "handled": "Atendidos",
         "performance_percentage": "% de desempeño",
-        "role": "Rol"
+        "role": "Rol",
+        "type": "Tipo",
+        "price": "Precio",
+        "floor": "Piso",
+        "square_meters": "Metros²",
+        "price_per_square_meter": "Precio/m²",
+        "status": "Estado",
+        "actions": "Acciones",
+        "interested_in": "Llegó por",
+        "budget": "Presupuesto",
+        "source": "¿Cómo nos encontró?",
+        "assigned": "Asignado a",
+        "phase": "Estatus",
+        "postponed_date_at": "Siguiente acción",
+        "reviewed_date_at": "Tags",
+        "external_broker": "Brk xtrn",
+        "language": "Idioma"
       }
     },
     "errors": {
@@ -51,6 +76,9 @@
         "min_password": "La contraseña debe contener al menos 8 caracteres.",
         "invalid_password": "La contraseña debe incluir al menos una letra mayúscula, una letra minúscula y un número.",
         "invalid_username": "El nombre de usuario solo puede contener letras, números, _ o ."
+      },
+      "login": {
+        "general": "Ocurrió un error durante el inicio de sesión. Por favor, inténtalo de nuevo."
       }
     }
   }
