@@ -1,0 +1,171 @@
+<script setup lang="ts">
+import type { StepperItem } from '@nuxt/ui';
+
+const showInfo = ref(false);
+
+const properties = ref<StepperItem[]>([
+  {
+    title: 'Aldea Coba III',
+    description: 'Playa del carmen, Cancun Quintana Roo',
+  },
+  {
+    title: 'Aldea Coba III',
+    description: 'Playa del carmen, Cancun Quintana Roo',
+  },
+  {
+    title: 'Aldea Coba III',
+    description: 'Playa del carmen, Cancun Quintana Roo',
+  },
+  {
+    title: 'Aldea Coba III',
+    description: 'Playa del carmen, Cancun Quintana Roo',
+  },
+  {
+    title: 'Aldea Coba III',
+    description: 'Playa del carmen, Cancun Quintana Roo',
+  },
+  {
+    title: 'Aldea Coba III',
+    description: 'Playa del carmen, Cancun Quintana Roo',
+  },
+  {
+    title: 'Aldea Coba III',
+    description: 'Playa del carmen, Cancun Quintana Roo',
+  },
+  {
+    title: 'Aldea Coba III',
+    description: 'Playa del carmen, Cancun Quintana Roo',
+  },
+  {
+    title: 'Aldea Coba III',
+    description: 'Playa del carmen, Cancun Quintana Roo',
+  },
+
+]);
+</script>
+
+<template>
+  <div class="flex-col flex gap-5 p-5">
+    <div class="flex md:justify-between md:flex-row flex-col gap-3">
+      <h2 class="text-xl md:text-3xl font-semibold mb-1">
+        Inicio del recorrido
+      </h2>
+      <UButton
+        to="/generalModule"
+        class="h-fit w-fit text-white bg-purple-700 hover:bg-purple-800 focus:ring-3 focus:ring-purple-100 font-medium rounded-md text-sm md:px-5 md:py-2.5 mb-1 dark:bg-purple-600 dark:hover:bg-purple-700 dark:focus:ring-purple-900"
+      >
+        <span class="flex items-center gap-2">
+          <span>ir a recorrido general</span>
+
+        </span>
+      </UButton>
+    </div>
+    <div class="grid md:grid-cols-3 gap-10">
+      <div class="w-fit h-[200px] md:h-[550px] overflow-auto md:overflow-y-auto   rounded-lg p-3 gap-3">
+        <UStepper
+          class="w-full"
+          size="md"
+          orientation="vertical"
+          :items="properties"
+        />
+      </div>
+
+      <!-- ficha propiedad -->
+      <div>
+        <UCard>
+          <template #default>
+            <div class="grid md:grid-row-3  gap-3 w-fit">
+              <img
+                class="w-100 h-full object-cover rounded-lg"
+                src="\images\propertie1.png"
+              >
+
+              <div class="flex flex-col gap-2">
+                <span class="w-fit font-medium inline-flex items-center cursor-pointer text-xs px-2 py-1 rounded-md bg-primary/10 text-primary ring ring-inset ring-primary/25">
+                  <span class="truncate" />
+                  Rentas
+                </span>
+
+                <h3 class=" md:text-xl font-semibold tracking-tight text-gray-900 dark:text-white">
+                  Aldea coba
+                </h3>
+                <p class="mb-1 text-sm">
+                  Playa del Carmen, Quintana Roo
+                </p>
+                <h3 class=" md:text-xl font-semibold tracking-tight text-gray-900 dark:text-white">
+                  $250,000 a $ 420,000 USD
+                </h3>
+              </div>
+
+              <div class="border-t-2 border-gray-200 w-full max-w-2xl mx-auto dark:border-gray-700">
+                <h3
+                  class="text-lg pb-2 font-semibold cursor-pointer md:cursor-default hover:text-[var(--color-virture)] md:hover:text-[var(--color-virture-400)] light:text-[var(--color-primary)] dark:text-[var(--color-virture-400)]"
+                  @click="showInfo = !showInfo"
+                >
+                  Información del recorrido
+                </h3>
+
+                <div
+                  v-show="showInfo"
+                  class="block md:hidden transition-all duration-300 ease-in-out"
+                >
+                  <slot-content />
+                </div>
+
+                <div class="hidden md:block">
+                  <slot-content />
+                </div>
+              </div>
+            </div>
+          </template>
+        </UCard>
+      </div>
+      <!-- Api Google Maps -->
+      <div>
+        <h2>Google maps</h2>
+        <div class="w-full h-[400px] rounded-lg overflow-hidden">
+          <GMapMap
+            :center="{ lat: 20.6296, lng: -87.0739 }"
+            :zoom="14"
+            style="width: 100%; height: 400px"
+          >
+            <GMapMarker :position="{ lat: 20.6296, lng: -87.0739 }" />
+          </GMapMap>
+        </div>
+        <!-- div class="w-full h-[400px] rounded-lg overflow-hidden">
+          <GMapMap
+            :center="{ lat: 20.6296, lng: -87.0739 }"
+            :zoom="14"
+            style="width: 100%; height: 400px"
+          >
+            <GMapMarker :position="{ lat: 20.6296, lng: -87.0739 }" />
+          </GMapMap>
+        </div -->
+      </div>
+    </div>
+    <div class="flex flex-col items-center justify-center w-full gap-1">
+      <UButton
+
+        class=" text-white bg-purple-700 hover:bg-purple-800 focus:ring-3 focus:ring-purple-100 font-medium rounded-2xl text-sm px-9 py-2.5 mb-2 dark:bg-purple-600 dark:hover:bg-purple-700 dark:focus:ring-purple-900"
+      >
+        <span class="flex gap-2 pl-3 pr-3">
+          <span>siguiente</span>
+        </span>
+        <UIcon
+          name="lucide:chevron-right"
+          size="sm"
+        />
+      </UButton>
+      <div
+        class="relative text-[var(--color-virture-500)] py-1.5 px-3 bg-transparent rounded-2xl cursor-pointer group"
+      >
+        <span class="relative z-10">finalizar recorrido</span>
+
+        <!-- Línea animada debajo del texto -->
+        <span
+          class="absolute left-0 bottom-0 h-[2px] w-0 bg-[var(--color-virture-500)] transition-all duration-300 group-hover:w-full"
+        />
+      </div>
+    </div>
+  </div>
+</template>
