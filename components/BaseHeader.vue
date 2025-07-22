@@ -22,7 +22,6 @@ const items = computed<NavigationMenuItem[][]>(() => {
         class: 'group',
       },
       {
-        icon: 'i-fluent-local-language-24-regular',
         slot: 'language',
         class: 'px-0 py-0',
       },
@@ -57,7 +56,7 @@ const sidebarStore = useSidebarStore();
           <ColorModeButton class="bg-transparent text-dimmed group-hover:text-highlighted hover:text-highlighted hover:bg-transparent p-0 " />
         </template>
         <template #language>
-          <LocaleSelect :ui="{ base: 'text-dimmed group-hover:text-highlighted' }" />
+          <LocaleSelect :ui="{ base: 'text-dimmed group-hover:text-highlighted py-1.5 ps-9', item: 'py-3 px-2' }" />
         </template>
         <template #settings>
           <HeaderItemSettings

@@ -57,6 +57,9 @@ export default defineAppConfig({
           lg: {
             base: 'px-4 py-3',
           },
+          md: {
+            base: 'px-3 py-2',
+          },
         },
       },
     },
@@ -72,6 +75,30 @@ export default defineAppConfig({
           },
           lg: {
             base: 'px-4 py-3',
+          },
+          md: {
+            base: 'px-3 py-3',
+            item: 'py-3 px-2',
+          },
+        },
+      },
+    },
+    selectMenu: {
+      slots: {
+        base: 'group-[.opened]:ring-primary group-[.opened]:ring-2 group-focus-within:ring-2 group-focus-within:ring-primary relative',
+      },
+      variants: {
+        size: {
+          xl: {
+            base: 'px-4 py-3',
+            item: 'text-sm',
+          },
+          lg: {
+            base: 'px-4 py-3',
+          },
+          md: {
+            base: 'px-3 py-3',
+            item: 'py-2 px-2',
           },
         },
       },

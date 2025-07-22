@@ -27,7 +27,16 @@
       "phone": "Phone",
       "confirmPassword": "Confirm password",
       "spanish": "Spanish",
-      "english": "English"
+      "english": "English",
+      "all": "All",
+      "Inactivo": "Inactive",
+      "Activo": "Active",
+      "Casa": "House",
+      "Oficina": "Office",
+      "Departamento": "Department",
+      "Terreno": "Land",
+      "status": "State",
+      "type": "Type"
     },
     "tables": {
       "headers": {
@@ -40,7 +49,23 @@
         "discarded": "Discarded",
         "handled": "Handled",
         "performance_percentage": "% Performance",
-        "role": "Role"
+        "role": "Role",
+        "type": "Type",
+        "price": "Price",
+        "floor": "Floor",
+        "square_meters": "Square meters",
+        "price_per_square_meter": "Price/m²",
+        "status": "Status",
+        "actions": "Actions",
+        "interested_in": "Interested in",
+        "budget": "Budget",
+        "source": "How did you find us?",
+        "assigned": "Assigned to",
+        "phase": "Status",
+        "postponed_date_at": "Next action",
+        "reviewed_date_at": "Tags",
+        "external_broker": "Ext Brk",
+        "language": "Language"
       }
     },
     "errors": {
@@ -51,6 +76,9 @@
         "min_password": "The password must contain at least 8 characters.",
         "invalid_password": "The password must include at least one uppercase letter, one lowercase letter, and one number.",
         "invalid_username": "Username can only contain letters, numbers, underscores (_), or periods (.)"
+      },
+      "login": {
+        "general": "An error occurred during login. Please try again."
       }
     }
   }

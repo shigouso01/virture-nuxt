@@ -9,11 +9,9 @@ const brokersStore = useBrokersStore();
 const route = useRoute();
 const router = useRouter();
 
-onMounted(() => {
-  if (route.query.search) {
-    brokersStore.query.search = route.query.search as string;
-  }
-});
+if (route.query.search) {
+  brokersStore.query.search = route.query.search as string;
+}
 
 watch(() => brokersStore.query.search, (newSearch) => {
   const query = { ...route.query };

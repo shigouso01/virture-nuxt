@@ -10,7 +10,6 @@ export default defineNuxtPlugin((nuxtApp) => {
   dayjs.locale(i18n.locale);
 
   watch(() => i18n.locale, () => {
-    console.log('newlocale', i18n.locale);
     dayjs.locale(i18n.locale);
     useHead({ htmlAttrs: { lang: i18n.locale } });
   });

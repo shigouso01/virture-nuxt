@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { z } from 'zod';
 
+const toast = useToast();
 const { t } = useI18n();
 const user = useCurrentUser();
 
@@ -23,11 +24,10 @@ const isEditing = ref(false);
 const onSubmitProfile = async () => {
   try {
     // Aquí se implementaría la lógica para actualizar el perfil
-    console.log('Actualizando perfil:', state.value);
     isEditing.value = false;
   }
-  catch (error) {
-    console.log('Error al actualizar perfil:', error);
+  catch {
+    toast.add({ title: 'Error', color: 'error' });
   }
 };
 </script>
