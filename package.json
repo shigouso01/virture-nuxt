@@ -13,6 +13,7 @@
     "prepare": "husky"
   },
   "dependencies": {
+    "@fawmi/vue-google-maps": "^0.9.79",
     "@nuxt/image": "^1.10.0",
     "@nuxt/ui": "^3.0.2",
     "@nuxtjs/i18n": "9.5.3",
@@ -32,6 +33,7 @@
     "eslint": "^9.24.0",
     "husky": "^9.1.7",
     "nuxt-echarts": "^0.3.0",
-    "typescript": "^5.8.3"
+    "typescript": "^5.8.3",
+    "vite-svg-loader": "^5.1.0"
   }
 }

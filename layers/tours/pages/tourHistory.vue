@@ -15,7 +15,7 @@ const cards = [
 const query = ref('');
 
 const onSearch = () => {
-  console.log('Buscando:', query.value);
+  // console.log('Buscando:', query.value);
   // Aquí puedes emitir un evento o redirigir
 };
 const UDropdownMenu = resolveComponent('UDropdownMenu');

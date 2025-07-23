@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import type title from '../pages/tour/[title].vue';
-
 defineProps({
   name: String,
   slug: String,

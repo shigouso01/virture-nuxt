@@ -74,7 +74,7 @@ const options = ref<DropdownMenuItem[]>([
         class=" text-white bg-purple-700 hover:bg-purple-800 focus:ring-3 focus:ring-purple-100 font-medium rounded-sm text-sm px-4 py-2.5 mb-2 dark:bg-purple-600 dark:hover:bg-purple-700 dark:focus:ring-purple-900"
       >
         <span class="flex items-center gap-2">
-          <span>Agregar propiedad</span>
+          <span>agregar propiedad</span>
           <UIcon
             name="lucide:plus"
             class="size-5"

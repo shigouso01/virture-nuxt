@@ -15,6 +15,12 @@ const items = ref<NavigationMenuItem[][]>([
       value: 'dashboard',
     },
     {
+      label: 'Recorridos',
+      icon: 'subway:location-3',
+      to: '/tours',
+      value: 'tours',
+    },
+    {
       label: 'Leads',
       to: '/leads',
       icon: 'i-fluent-share-screen-person-overlay-24-regular',

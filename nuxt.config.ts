@@ -1,3 +1,5 @@
+import svgLoader from 'vite-svg-loader';
+
 export default defineNuxtConfig({
   modules: [
     '@nuxt/eslint',
@@ -34,6 +36,9 @@ export default defineNuxtConfig({
     },
   },
   compatibilityDate: '2024-11-01',
+  vite: {
+    plugins: [svgLoader()],
+  },
   echarts: {
     ssr: true,
     renderer: ['canvas', 'svg'],
