@@ -4,6 +4,10 @@
       "title": "Iniciar sesión",
       "description": "Hola, Introduce tus datos para iniciar sesión en tu cuenta"
     },
+    "titles": {
+      "assignment": "Asignación",
+      "add_brokers": "Agregar Asesores"
+    },
     "buttons": {
       "login": "Login",
       "add_broker": "Agregar asesor",
@@ -13,7 +17,10 @@
       "edit": "Editar",
       "update": "Actualizar",
       "cancel": "Cancelar",
-      "delete": "Eliminar"
+      "delete": "Eliminar",
+      "submit": "Enviar",
+      "save": "Guardar",
+      "view_logs": "Ver logs"
     },
     "labels": {
       "email": "Correo electrónico",
@@ -36,7 +43,20 @@
       "Departamento": "Departamento",
       "Terreno": "Terreno",
       "status": "Estado",
-      "type": "Tipo"
+      "type": "Tipo",
+      "assigned_leads": "Leads asignados",
+      "guard": "Guardia",
+      "available": "Disponible",
+      "no_assigned_brokers": "No hay asesores asignados",
+      "no_brokers_available": "No hay asesores disponibles",
+      "leads": "leads",
+      "logs": "Logs",
+      "no_logs_available": "No hay logs disponibles",
+      "not_available": "No disponible",
+      "no_brokers_in_carousel": "No hay asesores en el carrusel"
+    },
+    "navigation": {
+      "assignment": "Asignación"
     },
     "tables": {
       "headers": {
