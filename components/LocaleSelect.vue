@@ -16,6 +16,7 @@ const selectedLocale = computed({
   get: () => items.value.find(item => item.value === locale.value),
   set: (value) => {
     setLocale(value!.value);
+    window.location.reload();
   },
 });
 </script>

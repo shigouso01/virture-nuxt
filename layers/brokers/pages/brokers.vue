@@ -2,8 +2,6 @@
 definePageMeta({ name: 'brokers' });
 useHead({ title: 'Brokers' });
 
-const { locale } = useI18n();
-
 const showModalBrokerCreate = ref(false);
 const showModalBrokerEdit = ref(false);
 const showModalBrokerDetail = ref(false);
@@ -33,7 +31,6 @@ const onCreateBroker = () => showModalBrokerCreate.value = true;
   <section class="pb-4 h-full flex flex-col">
     <TableBrokersFilters @click:create-broker="onCreateBroker" />
     <TableBrokers
-      :key="locale"
       @click:edit-broker="onEditBroker"
       @click:detail-broker="onDetailBroker"
       @click:delete-broker="onDeleteBroker"

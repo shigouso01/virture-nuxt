@@ -36,6 +36,13 @@ export default defineAppConfig({
       slots: {
         base: 'cursor-pointer',
       },
+      variants: {
+        size: {
+          md: {
+            base: 'px-3 py-2 text-sm gap-1.5',
+          },
+        },
+      },
     },
     formField: {
       slots: {
@@ -45,7 +52,8 @@ export default defineAppConfig({
     },
     table: {
       slots: {
-        th: 'text-xs',
+        th: 'text-xs text-muted',
+        td: 'text-toned',
       },
     },
     input: {

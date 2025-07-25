@@ -1,8 +1,6 @@
 <script setup lang="ts">
 definePageMeta({ name: 'properties' });
 useHead({ title: 'Propiedades' });
-
-const { locale } = useI18n();
 </script>
 
 <template>
@@ -12,7 +10,7 @@ const { locale } = useI18n();
     <div
       class="flex-1"
     >
-      <PropertiesTable :key="locale" />
+      <PropertiesTable />
     </div>
   </section>
 </template>

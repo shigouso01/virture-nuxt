@@ -4,6 +4,10 @@
       "title": "Login",
       "description": "Hello, please enter your details to log in to your account"
     },
+    "titles": {
+      "assignment": "Assignment",
+      "add_brokers": "Add Brokers"
+    },
     "buttons": {
       "login": "Login",
       "add_broker": "Add broker",
@@ -13,7 +17,10 @@
       "edit": "Edit",
       "update": "Update",
       "cancel": "Cancel",
-      "delete": "Delete"
+      "delete": "Delete",
+      "submit": "Submit",
+      "save": "Save",
+      "view_logs": "View logs"
     },
     "labels": {
       "email": "Email",
@@ -36,7 +43,20 @@
       "Departamento": "Department",
       "Terreno": "Land",
       "status": "State",
-      "type": "Type"
+      "type": "Type",
+      "assigned_leads": "Assigned leads",
+      "guard": "Guard",
+      "available": "Available",
+      "no_assigned_brokers": "No brokers assigned",
+      "no_brokers_available": "No brokers available",
+      "leads": "leads",
+      "logs": "Logs",
+      "no_logs_available": "No logs available",
+      "not_available": "Not available",
+      "no_brokers_in_carousel": "No brokers in carousel"
+    },
+    "navigation": {
+      "assignment": "Assignment"
     },
     "tables": {
       "headers": {
