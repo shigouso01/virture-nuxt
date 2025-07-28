@@ -4,12 +4,89 @@
       "title": "Login",
       "description": "Hello, please enter your details to log in to your account"
     },
+    "titles": {
+      "assignment": "Assignment",
+      "add_brokers": "Add Brokers"
+    },
     "buttons": {
-      "login": "Login"
+      "login": "Login",
+      "add_broker": "Add broker",
+      "add": "Add",
+      "details": "Details",
+      "reset_password": "Reset password",
+      "edit": "Edit",
+      "update": "Update",
+      "cancel": "Cancel",
+      "delete": "Delete",
+      "submit": "Submit",
+      "save": "Save",
+      "view_logs": "View logs"
     },
     "labels": {
       "email": "Email",
-      "password": "Password"
+      "primary_email": "Primary email",
+      "password": "Password",
+      "search": "Search",
+      "actions": "Actions",
+      "name": "Name",
+      "username": "Username",
+      "role": "Role",
+      "phone": "Phone",
+      "confirmPassword": "Confirm password",
+      "spanish": "Spanish",
+      "english": "English",
+      "all": "All",
+      "Inactivo": "Inactive",
+      "Activo": "Active",
+      "Casa": "House",
+      "Oficina": "Office",
+      "Departamento": "Department",
+      "Terreno": "Land",
+      "status": "State",
+      "type": "Type",
+      "assigned_leads": "Assigned leads",
+      "guard": "Guard",
+      "available": "Available",
+      "no_assigned_brokers": "No brokers assigned",
+      "no_brokers_available": "No brokers available",
+      "leads": "leads",
+      "logs": "Logs",
+      "no_logs_available": "No logs available",
+      "not_available": "Not available",
+      "no_brokers_in_carousel": "No brokers in carousel"
+    },
+    "navigation": {
+      "assignment": "Assignment"
+    },
+    "tables": {
+      "headers": {
+        "name": "Name",
+        "phone": "Phone",
+        "email": "Email",
+        "project": "Project",
+        "prospects": "Prospects",
+        "closed": "Closed",
+        "discarded": "Discarded",
+        "handled": "Handled",
+        "performance_percentage": "% Performance",
+        "role": "Role",
+        "type": "Type",
+        "price": "Price",
+        "floor": "Floor",
+        "square_meters": "Square meters",
+        "price_per_square_meter": "Price/m²",
+        "status": "Status",
+        "actions": "Actions",
+        "interested_in": "Interested in",
+        "budget": "Budget",
+        "source": "How did you find us?",
+        "assigned": "Assigned to",
+        "phase": "Status",
+        "postponed_date_at": "Next action",
+        "reviewed_date_at": "Tags",
+        "external_broker": "Ext Brk",
+        "language": "Language"
+      }
     },
     "errors": {
       "form": {
@@ -17,7 +94,11 @@
         "invalid_email": "Please enter a valid email, for example name{'@'}email.com",
         "invalid_credentials": "Invalid email or password",
         "min_password": "The password must contain at least 8 characters.",
-        "invalid_assword": "The password must include at least one uppercase letter, one lowercase letter, and one number."
+        "invalid_password": "The password must include at least one uppercase letter, one lowercase letter, and one number.",
+        "invalid_username": "Username can only contain letters, numbers, underscores (_), or periods (.)"
+      },
+      "login": {
+        "general": "An error occurred during login. Please try again."
       }
     }
   }

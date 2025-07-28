@@ -6,6 +6,7 @@ interface Props {
   name?: string;
   placeholder?: string;
   ui?: InputProps['ui'];
+  size?: InputProps['size'];
 }
 
 const showPassword = ref(false);
@@ -25,6 +26,7 @@ defineProps<Props>();
       class="w-full"
       :placeholder="placeholder ?? 'Ingresa tu contraseña'"
       :type="showPassword ? 'text' : 'password'"
+      :size="size"
       :ui="ui"
     >
       <template #trailing>

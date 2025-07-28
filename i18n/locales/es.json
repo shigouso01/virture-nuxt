@@ -4,12 +4,89 @@
       "title": "Iniciar sesión",
       "description": "Hola, Introduce tus datos para iniciar sesión en tu cuenta"
     },
+    "titles": {
+      "assignment": "Asignación",
+      "add_brokers": "Agregar Asesores"
+    },
     "buttons": {
-      "login": "Iniciar sesión"
+      "login": "Login",
+      "add_broker": "Agregar asesor",
+      "add": "Agregar",
+      "details": "Detalles",
+      "reset_password": "Restablecer contraseña",
+      "edit": "Editar",
+      "update": "Actualizar",
+      "cancel": "Cancelar",
+      "delete": "Eliminar",
+      "submit": "Enviar",
+      "save": "Guardar",
+      "view_logs": "Ver logs"
     },
     "labels": {
       "email": "Correo electrónico",
-      "password": "Contraseña"
+      "primary_email": "Correo principal",
+      "password": "Contraseña",
+      "search": "Buscar",
+      "actions": "Acciones",
+      "username": "Username",
+      "name": "Nombre",
+      "role": "Rol",
+      "phone": "Teléfono",
+      "confirmPassword": "Confirmar contraseña",
+      "spanish": "Español",
+      "english": "Inglés",
+      "all": "Todos",
+      "Inactivo": "Inactivo",
+      "Activo": "Activo",
+      "Casa": "Casa",
+      "Oficina": "Oficina",
+      "Departamento": "Departamento",
+      "Terreno": "Terreno",
+      "status": "Estado",
+      "type": "Tipo",
+      "assigned_leads": "Leads asignados",
+      "guard": "Guardia",
+      "available": "Disponible",
+      "no_assigned_brokers": "No hay asesores asignados",
+      "no_brokers_available": "No hay asesores disponibles",
+      "leads": "leads",
+      "logs": "Logs",
+      "no_logs_available": "No hay logs disponibles",
+      "not_available": "No disponible",
+      "no_brokers_in_carousel": "No hay asesores en el carrusel"
+    },
+    "navigation": {
+      "assignment": "Asignación"
+    },
+    "tables": {
+      "headers": {
+        "name": "Nombre",
+        "phone": "Teléfono",
+        "email": "Correo electrónico",
+        "project": "Proyecto",
+        "prospects": "Prospectos",
+        "closed": "Finalizados",
+        "discarded": "Descartados",
+        "handled": "Atendidos",
+        "performance_percentage": "% de desempeño",
+        "role": "Rol",
+        "type": "Tipo",
+        "price": "Precio",
+        "floor": "Piso",
+        "square_meters": "Metros²",
+        "price_per_square_meter": "Precio/m²",
+        "status": "Estado",
+        "actions": "Acciones",
+        "interested_in": "Llegó por",
+        "budget": "Presupuesto",
+        "source": "¿Cómo nos encontró?",
+        "assigned": "Asignado a",
+        "phase": "Estatus",
+        "postponed_date_at": "Siguiente acción",
+        "reviewed_date_at": "Tags",
+        "external_broker": "Brk xtrn",
+        "language": "Idioma"
+      }
     },
     "errors": {
       "form": {
@@ -17,7 +94,11 @@
         "invalid_email": "Por favor, introduce un correo electrónico válido, por ejemplo nombre{'@'}email.com",
         "invalid_credentials": "Email o contraseña incorrectos",
         "min_password": "La contraseña debe contener al menos 8 caracteres.",
-        "invalid_password": "La contraseña debe incluir al menos una letra mayúscula, una letra minúscula y un número."
+        "invalid_password": "La contraseña debe incluir al menos una letra mayúscula, una letra minúscula y un número.",
+        "invalid_username": "El nombre de usuario solo puede contener letras, números, _ o ."
+      },
+      "login": {
+        "general": "Ocurrió un error durante el inicio de sesión. Por favor, inténtalo de nuevo."
       }
     }
   }

@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import type { NavigationMenuItem } from '@nuxt/ui';
 
+const { t } = useI18n();
+
 const items = ref<NavigationMenuItem[][]>([
   [
     {
@@ -23,6 +25,7 @@ const items = ref<NavigationMenuItem[][]>([
     {
       label: 'Asesores',
       icon: 'i-fluent-people-team-toolbox-24-regular',
+      to: '/brokers',
       value: 'brokers',
     },
     {
@@ -31,9 +34,10 @@ const items = ref<NavigationMenuItem[][]>([
       value: 'external_broker',
     },
     {
-      label: 'Asignación',
+      label: t('message.navigation.assignment'),
       icon: 'i-fluent-apps-list-detail-24-regular',
-      value: 'pages',
+      to: '/assignment',
+      value: 'assignment',
     },
     {
       label: 'Desarrollos inmobiliarios',
@@ -43,6 +47,7 @@ const items = ref<NavigationMenuItem[][]>([
     {
       label: 'Propiedades',
       icon: 'i-fluent-building-home-24-regular',
+      to: '/properties',
       value: 'pages',
     },
     {

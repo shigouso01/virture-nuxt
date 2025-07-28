@@ -20,13 +20,14 @@ const state = ref({
 });
 
 const { login } = useAuth();
+const toast = useToast();
 
 const onSubmitLogin = async () => {
   try {
     await login(state.value);
   }
-  catch (error) {
-    console.log('Login error:', error);
+  catch {
+    toast.add({ title: t('message.errors.login.general'), color: 'error' });
   }
 };
 </script>
