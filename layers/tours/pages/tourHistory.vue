@@ -1,55 +1,25 @@
-<script setup lang="ts">
-import { ref, resolveComponent } from 'vue';
-import type { DropdownMenuItem } from '@nuxt/ui';
-import { UIcon } from '#components';
-
-const cards = [
-  { id: 1,
-    title: 'Aldea coba I' },
-  { id: 2,
-    title: 'Aldea coba II' },
-  { id: 3,
-    title: 'Aldea coba III' },
-];
-
-const query = ref('');
-
-const onSearch = () => {
-  // console.log('Buscando:', query.value);
-  // Aquí puedes emitir un evento o redirigir
-};
-const UDropdownMenu = resolveComponent('UDropdownMenu');
-
-const options = ref<DropdownMenuItem[]>([
-  {
-    label: 'Profile',
-  },
-]);
-</script>
-
 <template>
-  <div>
+  <section>
     <div class="mb-2 max-w-full flex md:flex-row flex-col justify-between items-start gap-4">
       <h2 class="text-xl md:text-3xl font-semibold mb-1">
         Historial de recorridos
       </h2>
       <div
         class="relative w-full max-w-md hover:text-[var(--color-primary)]"
-        @submit.prevent="onSearch"
       >
         <UIcon
           name="fluent-mdl2:search"
           class="absolute left-3 top-1/2 transform -translate-y-1/2 text-[#959595] w-5 h-5"
         />
-        <input
-          v-model="query"
-          type="text"
+        <UInput
+          v-model="search"
+          variant="outline"
           placeholder="Buscar..."
-          class="w-full px-10 py-2 border-1 border-purple-500 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-400"
-        >
+          class="w-52 h-8 xl:w-64 xl:h-10"
+        />
       </div>
     </div>
-    <div class="mb-3 flex flex-col gap-2">
+    <div class="mb-3  flex flex-col gap-2">
       <h3 class="text-lg font-normal mb-1">
         Consulta aqui todos los recorridos finalizados
       </h3>
@@ -72,19 +42,75 @@ const options = ref<DropdownMenuItem[]>([
         </UButton>
       </UDropdownMenu>
     </div>
-
-    <div class="relative w-full">
-      <div class="flex overflow-x-auto gap-4 scroll-smooth px-4 py-4 md:items-start items-center">
-        <div
-          class="min-w-full md:min-w-[300px] max-w-[300px] flex-shrink-0"
-        >
-          <TourCard
-            v-for="card in cards"
-            :key="card.id"
-            :name="card.title"
-          />
-        </div>
-      </div>
+    <div class="w-full max-w-screen">
+      <UCarousel
+        v-slot="{ item }"
+        class="mr-8 ml-8"
+        loop
+        dots
+        arrows
+        :items="filteredItems"
+        :ui="{
+          item: 'min-w-[300px] max-w-[600px] basis-1/3 shrink-0 gap-1',
+        }"
+      >
+        <TourCard
+          :key="item.id"
+          :name="item.title"
+        />
+      </UCarousel>
     </div>
-  </div>
+  </section>
 </template>
+
+<script setup lang="ts">
+import { ref, resolveComponent } from 'vue';
+import type { DropdownMenuItem } from '@nuxt/ui';
+import { UIcon } from '#components';
+
+definePageMeta({
+  auth: false,
+});
+const cards = ref([
+  { id: 1,
+    title: 'Aldea coba I' },
+  { id: 2,
+    title: 'Aldea coba II' },
+  { id: 3,
+    title: 'Aldea coba III' },
+  { id: 4,
+    title: 'Aldea Cina' },
+  { id: 5,
+    title: 'Casa blanca I' },
+  { id: 6,
+    title: 'Aldea coba IV' },
+]);
+
+const UDropdownMenu = resolveComponent('UDropdownMenu');
+
+const options = ref<DropdownMenuItem[]>([
+  {
+    label: 'A-Z',
+  },
+  {
+    label: 'Z-A',
+  },
+  {
+    label: 'Recorridos recientes', click: () => ordenarPorFecha('reciente'),
+  },
+  {
+    label: 'Recorridos antiguos', click: () => ordenarPorFecha('antigua'),
+  },
+]);
+const search = ref('');
+
+const filteredItems = computed(() =>
+  cards.value.filter(ItemCard =>
+    ItemCard.title.toLowerCase().includes(search.value.toLowerCase()),
+  ),
+);
+
+/* const navigateToNewYour = async () => {
+  await navigateTo('/newtour');
+}; */
+</script>

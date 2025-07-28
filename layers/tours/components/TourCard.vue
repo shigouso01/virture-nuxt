@@ -14,7 +14,7 @@ defineProps({
       <template #default>
         <div class="flex flex-col gap-3 w-fit h-fit">
           <img
-            class="w-[300px] h-full object-cover rounded-lg"
+            class="w-[250px] h-full object-cover rounded-lg"
             src="\images\propertie1.png"
           >
           <div class="flex flex-col gap-4 h-fit">

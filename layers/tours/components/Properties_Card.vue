@@ -1,7 +1,33 @@
 <script setup lang="ts">
+import { useConfirmDialog } from '@vueuse/core';
 import { ref } from 'vue';
+import ConfirmDialog from './ModalMessage.vue';
+// import { button } from '#build/ui';
 
 const showInfo = ref(false);
+
+interface DialogData {
+  imagen: string;
+  message: string;
+  title: string;
+}
+const dates: DialogData = {
+  imagen: 'icons/delete.svg',
+  message: 'La propiedad ha sido eliminada correctamente',
+  title: '¡Eliminado correctamente!',
+};
+const ValidationModal: DialogData = {
+  imagen: 'icons/validation.svg',
+  title: '¡Operación realizada con éxito!',
+  message: 'gracias por su espera',
+
+};
+const {
+  isRevealed, /* if the modal is visible */
+  reveal,
+  confirm,
+  cancel,
+} = useConfirmDialog();
 </script>
 
 <template>
@@ -66,6 +92,7 @@ const showInfo = ref(false);
     <UButton
       type="button"
       class="rounded-full p-2 bg-white shadow-md  hover:bg-[var(--color-virture-50)]"
+      @click="reveal()"
     >
       <UIcon
         name="lucide:trash-2"
@@ -73,5 +100,21 @@ const showInfo = ref(false);
       />
     </UButton>
   </div>
-  <!-- otra col -->
+  <!-- Modal / -->
+  <ConfirmDialog
+    :title="ValidationModal.title"
+    :message="ValidationModal.message"
+    :revealed="isRevealed"
+    :image="ValidationModal.imagen"
+    @confirm="confirm"
+    @cancel="cancel"
+  />
+  <ConfirmDialog
+    :title="dates.title"
+    :message="dates.message"
+    :revealed="isRevealed"
+    :image="dates.imagen"
+    @confirm="confirm"
+    @cancel="cancel"
+  />
 </template>

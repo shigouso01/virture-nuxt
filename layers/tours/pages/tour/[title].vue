@@ -98,7 +98,9 @@ const columns: TableColumn<Properties>[] = [
   {
     accessorKey: 'location',
     header: 'Ubicación',
-
+    cell: ({ row }) => {
+      return h('div', { class: 'hidden md:block' }, row.getValue('location'));
+    },
   },
   {
     accessorKey: 'feedback',
@@ -124,7 +126,7 @@ const columns: TableColumn<Properties>[] = [
       <h2 class="text-xl md:text-3xl font-semibold mb-1">
         Historial → propiedades del recorrido {{ title }}
       </h2>
-      <h3 class="text-md font-normal mb-1">
+      <h3 class="md:text-md font-normal mb-1 text-sm">
         Consulta aqui todas las propiedades del recorrido, junto con su hora, fecha y retroalimentación correspondiente
       </h3>
     </div>
@@ -181,18 +183,18 @@ const columns: TableColumn<Properties>[] = [
         </UButton>
       </UDropdownMenu>
     </div>
-    <!-- Section -->
-    <section>
+    <!-- tabla -->
+    <section class="w-full overflow-x-auto rounded-lg border border-gray-200">
       <UTable
         :data="data"
         :columns="columns"
-        class="flex-1"
+        class="min-w-[700px] text-sm"
       />
     </section>
     <div>
       <UButton
         to="/tourHistory"
-        class="dark:text-white light:text-black light:bg-transparent border-2 border- hover:bg-purple-800 focus:ring-3 focus:ring-purple-100 font-medium rounded-sm text-sm px-4 py-2.5 mb-2 dark:bg-purple-600 dark:hover:bg-purple-700 dark:focus:ring-purple-900"
+        class="hover:text-white dark:text-white light:text-black light:bg-transparent border-1 border-black hover:bg-purple-800 focus:ring-3 focus:ring-purple-100 font-medium rounded-sm text-sm px-6 py-2.5 mb-2 dark:bg-purple-600 dark:hover:bg-purple-700 dark:focus:ring-purple-900"
       >
         <span class="flex items-center gap-2">
           <span>regresar</span>

@@ -1,49 +1,3 @@
-<script setup lang="ts">
-import type { StepperItem } from '@nuxt/ui';
-
-const showInfo = ref(false);
-
-const properties = ref<StepperItem[]>([
-  {
-    title: 'Aldea Coba III',
-    description: 'Playa del carmen, Cancun Quintana Roo',
-  },
-  {
-    title: 'Aldea Coba III',
-    description: 'Playa del carmen, Cancun Quintana Roo',
-  },
-  {
-    title: 'Aldea Coba III',
-    description: 'Playa del carmen, Cancun Quintana Roo',
-  },
-  {
-    title: 'Aldea Coba III',
-    description: 'Playa del carmen, Cancun Quintana Roo',
-  },
-  {
-    title: 'Aldea Coba III',
-    description: 'Playa del carmen, Cancun Quintana Roo',
-  },
-  {
-    title: 'Aldea Coba III',
-    description: 'Playa del carmen, Cancun Quintana Roo',
-  },
-  {
-    title: 'Aldea Coba III',
-    description: 'Playa del carmen, Cancun Quintana Roo',
-  },
-  {
-    title: 'Aldea Coba III',
-    description: 'Playa del carmen, Cancun Quintana Roo',
-  },
-  {
-    title: 'Aldea Coba III',
-    description: 'Playa del carmen, Cancun Quintana Roo',
-  },
-
-]);
-</script>
-
 <template>
   <div class="flex-col flex gap-5 p-5">
     <div class="flex md:justify-between md:flex-row flex-col gap-3">
@@ -121,8 +75,7 @@ const properties = ref<StepperItem[]>([
         </UCard>
       </div>
       <!-- Api Google Maps -->
-      <div>
-        <h2>Google maps</h2>
+      <div class="h-full flex flex-col justify-center">
         <div class="w-full h-[400px] rounded-lg overflow-hidden">
           <GMapMap
             :center="{ lat: 20.6296, lng: -87.0739 }"
@@ -132,21 +85,12 @@ const properties = ref<StepperItem[]>([
             <GMapMarker :position="{ lat: 20.6296, lng: -87.0739 }" />
           </GMapMap>
         </div>
-        <!-- div class="w-full h-[400px] rounded-lg overflow-hidden">
-          <GMapMap
-            :center="{ lat: 20.6296, lng: -87.0739 }"
-            :zoom="14"
-            style="width: 100%; height: 400px"
-          >
-            <GMapMarker :position="{ lat: 20.6296, lng: -87.0739 }" />
-          </GMapMap>
-        </div -->
       </div>
     </div>
     <div class="flex flex-col items-center justify-center w-full gap-1">
       <UButton
-
         class=" text-white bg-purple-700 hover:bg-purple-800 focus:ring-3 focus:ring-purple-100 font-medium rounded-2xl text-sm px-9 py-2.5 mb-2 dark:bg-purple-600 dark:hover:bg-purple-700 dark:focus:ring-purple-900"
+        @click="dialogFeedback.reveal()"
       >
         <span class="flex gap-2 pl-3 pr-3">
           <span>siguiente</span>
@@ -158,14 +102,98 @@ const properties = ref<StepperItem[]>([
       </UButton>
       <div
         class="relative text-[var(--color-virture-500)] py-1.5 px-3 bg-transparent rounded-2xl cursor-pointer group"
+        @click="dialogExit.reveal()"
       >
         <span class="relative z-10">finalizar recorrido</span>
 
-        <!-- Línea animada debajo del texto -->
         <span
           class="absolute left-0 bottom-0 h-[2px] w-0 bg-[var(--color-virture-500)] transition-all duration-300 group-hover:w-full"
         />
       </div>
     </div>
+    <!-- ModalVerification / -->
+    <ConfirmDialog
+      :title="exit.title"
+      :message="exit.message"
+      :revealed="dialogExit.isRevealed.value"
+      :image="exit.imagen"
+      @confirm="dialogExit.confirm"
+      @cancel="dialogExit.cancel"
+    />
+    <ConfirmDialog
+      :title="feedback.title"
+      :message="feedback.message"
+      :revealed="dialogFeedback.isRevealed.value"
+      :image="feedback.imagen"
+      @confirm="dialogFeedback.confirm"
+      @cancel="dialogFeedback.cancel"
+    />
   </div>
 </template>
+
+<script setup lang="ts">
+import type { StepperItem } from '@nuxt/ui';
+import { useConfirmDialog } from '@vueuse/core';
+import ConfirmDialog from '../components/ModalMessage.vue';
+// import AcceptableIcon from '~/assets/icons/finish-tour.svg';
+
+interface DialogData {
+  imagen: string;
+  message: string;
+  title: string;
+}
+const exit: DialogData = {
+  imagen: '/icons/exit-tour.svg',
+  message: 'Su recorrido finalizará una vez que continue esta acción',
+  title: '¿Estás seguro?',
+};
+const feedback: DialogData = {
+  imagen: '/icons/finish-tour.svg',
+  message: 'gracias',
+  title: 'Tour finalizado',
+};
+
+const showInfo = ref(false);
+const dialogExit = useConfirmDialog();
+const dialogFeedback = useConfirmDialog();
+
+const properties = ref<StepperItem[]>([
+  {
+    title: 'Aldea Coba III',
+    description: 'Playa del carmen, Cancun Quintana Roo',
+  },
+  {
+    title: 'Aldea Coba III',
+    description: 'Playa del carmen, Cancun Quintana Roo',
+  },
+  {
+    title: 'Aldea Coba III',
+    description: 'Playa del carmen, Cancun Quintana Roo',
+  },
+  {
+    title: 'Aldea Coba III',
+    description: 'Playa del carmen, Cancun Quintana Roo',
+  },
+  {
+    title: 'Aldea Coba III',
+    description: 'Playa del carmen, Cancun Quintana Roo',
+  },
+  {
+    title: 'Aldea Coba III',
+    description: 'Playa del carmen, Cancun Quintana Roo',
+  },
+  {
+    title: 'Aldea Coba III',
+    description: 'Playa del carmen, Cancun Quintana Roo',
+  },
+  {
+    title: 'Aldea Coba III',
+    description: 'Playa del carmen, Cancun Quintana Roo',
+  },
+  {
+    title: 'Aldea Coba III',
+    description: 'Playa del carmen, Cancun Quintana Roo',
+  },
+
+]);
+</script>

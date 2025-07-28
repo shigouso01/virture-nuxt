@@ -1,15 +1,31 @@
 <script lang="ts" setup>
-import { resolveComponent } from 'vue';
+import { ref, onMounted, resolveComponent } from 'vue';
+
 import type { DropdownMenuItem } from '@nuxt/ui';
 import Properties_Card from '../components/Properties_Card.vue';
+// import ModalModificar from '../components/ModalModificar.vue';
+
+const openModal = ref(false);
+onMounted(() => {
+  openModal.value = true;
+});
 
 const UButton = resolveComponent('UButton');
 const UDropdownMenu = resolveComponent('UDropdownMenu');
 
 const options = ref<DropdownMenuItem[]>([
   {
-    label: 'Profile',
+    label: 'A-Z',
   },
+  {
+    label: 'Z-A',
+  },
+  /* {
+    label: 'Recorridos recientes', click: () => ordenarPorFecha('reciente'),
+  },
+  {
+    label: 'Recorridos antiguos', click: () => ordenarPorFecha('antigua'),
+  }, */
 ]);
 </script>
 
@@ -70,7 +86,7 @@ const options = ref<DropdownMenuItem[]>([
         </UButton>
       </UDropdownMenu>
       <UButton
-        to="/tourCarousel"
+        to="/responsive"
         class=" text-white bg-purple-700 hover:bg-purple-800 focus:ring-3 focus:ring-purple-100 font-medium rounded-sm text-sm px-4 py-2.5 mb-2 dark:bg-purple-600 dark:hover:bg-purple-700 dark:focus:ring-purple-900"
       >
         <span class="flex items-center gap-2">
@@ -90,7 +106,3 @@ const options = ref<DropdownMenuItem[]>([
     </div>
   </div>
 </template>
-
-<style>
-
-</style>
