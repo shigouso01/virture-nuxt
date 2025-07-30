@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import generalModule from './generalModule.vue';
+import generalModule from './tours-home.vue';
 
 definePageMeta({
   auth: false,

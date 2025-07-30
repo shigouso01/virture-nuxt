@@ -95,12 +95,6 @@ const options = ref<DropdownMenuItem[]>([
   {
     label: 'Z-A',
   },
-  {
-    label: 'Recorridos recientes', click: () => ordenarPorFecha('reciente'),
-  },
-  {
-    label: 'Recorridos antiguos', click: () => ordenarPorFecha('antigua'),
-  },
 ]);
 const search = ref('');
 

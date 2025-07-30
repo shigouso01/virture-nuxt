@@ -16,6 +16,10 @@ const options = ref<DropdownMenuItem[]>([
   },
 ]);
 
+definePageMeta({
+  auth: false,
+});
+
 const iconMap = {
   bueno: AcceptableIcon as string,
   regular: SatisfiedIcon as string,

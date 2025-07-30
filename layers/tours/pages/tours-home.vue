@@ -23,6 +23,10 @@ const filteredItems = computed(() =>
 const navigateToNewYour = async () => {
   await navigateTo('/new-tour');
 };
+
+const navigateToGeneral = async () => {
+  await navigateTo('/generalModule');
+};
 </script>
 
 <template>
@@ -103,6 +107,7 @@ const navigateToNewYour = async () => {
                 label="Ir a la vista general"
                 size="lg"
                 class="mb-2 mt-4 rounded-[6px] px-4 w-full justify-center"
+                @click="navigateToGeneral"
               />
             </div>
           </template>

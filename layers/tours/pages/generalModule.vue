@@ -10,6 +10,10 @@ onMounted(() => {
   openModal.value = true;
 });
 
+definePageMeta({
+  auth: false,
+});
+
 const UButton = resolveComponent('UButton');
 const UDropdownMenu = resolveComponent('UDropdownMenu');
 
