@@ -1,0 +1,410 @@
+<script setup lang="ts">
+definePageMeta({
+  auth: false,
+});
+
+const allItems = ref([
+  { id: 1, name: 'Casa en playa' },
+  { id: 2, name: 'Departamento céntrico' },
+  { id: 3, name: 'Villa con alberca' },
+  { id: 4, name: 'Loft minimalista' },
+  { id: 5, name: 'Aldea Coba III' },
+  { id: 6, name: 'Ático moderno' },
+]);
+
+const draggedIndex = ref<number>(-1);
+const isDragging = ref<boolean>(false);
+
+const handleDragStart = (event: DragEvent, index: number) => {
+  draggedIndex.value = index;
+  isDragging.value = true;
+
+  if (event.dataTransfer) {
+    event.dataTransfer.effectAllowed = 'move';
+    event.dataTransfer.setData('text/html', '');
+  }
+
+  nextTick(() => {
+    const target = event.target as HTMLElement;
+    target.classList.add('dragging');
+  });
+};
+
+const handleDragEnd = (event: DragEvent) => {
+  isDragging.value = false;
+  draggedIndex.value = -1;
+
+  const target = event.target as HTMLElement;
+  target.classList.remove('dragging');
+
+  if (import.meta.client) {
+    document.querySelectorAll('.drop-indicator').forEach((el) => {
+      el.classList.remove('drop-indicator');
+    });
+  }
+};
+
+const handleDragOver = (event: DragEvent, index: number) => {
+  event.preventDefault();
+
+  if (draggedIndex.value !== index && draggedIndex.value !== -1) {
+    const target = event.currentTarget as HTMLElement;
+    target.classList.add('drop-indicator');
+  }
+};
+
+const handleDragLeave = (event: DragEvent) => {
+  const target = event.currentTarget as HTMLElement;
+  target.classList.remove('drop-indicator');
+};
+
+const handleDrop = (event: DragEvent, dropIndex: number) => {
+  event.preventDefault();
+
+  const target = event.currentTarget as HTMLElement;
+  target.classList.remove('drop-indicator');
+
+  if (draggedIndex.value !== -1 && draggedIndex.value !== dropIndex) {
+    const items = [...unref(allItems)];
+    const draggedItem = items[draggedIndex.value];
+
+    items.splice(draggedIndex.value, 1);
+
+    const newIndex = draggedIndex.value < dropIndex ? dropIndex - 1 : dropIndex;
+    items.splice(newIndex, 0, draggedItem);
+
+    allItems.value = items;
+  }
+};
+
+// Función para iniciar drag desde el botón grip
+const startDragFromButton = (event: Event, index: number) => {
+  const button = event.currentTarget as HTMLElement;
+  const card = button.closest('[data-card-index]') as HTMLElement;
+
+  if (card && import.meta.client) {
+    card.draggable = true;
+    card.classList.add('drag-ready');
+
+    draggedIndex.value = index;
+    isDragging.value = true;
+  }
+};
+
+const endDragFromButton = (event: Event) => {
+  const button = event.currentTarget as HTMLElement;
+  const card = button.closest('[data-card-index]') as HTMLElement;
+
+  if (card && import.meta.client) {
+    card.draggable = false;
+    card.classList.remove('drag-ready');
+  }
+};
+
+const navigateToAddProperties = async () => {
+  await navigateTo('/add-properties');
+};
+
+onMounted(() => {
+  if (import.meta.client) {
+    document.addEventListener('mouseup', () => {
+      const cards = document.querySelectorAll('[data-card-index]');
+      cards.forEach((card) => {
+        (card as HTMLElement).draggable = false;
+        card.classList.remove('drag-ready');
+      });
+    });
+  }
+});
+
+const navigateBack = async () => {
+  await navigateTo('/tours-home');
+};
+</script>
+
+<template>
+  <section class="flex flex-col gap-6 p-6">
+    <div class="flex flex-col xl:flex-row xl:justify-between xl:items-center gap-4">
+      <div class="flex flex-col gap-3 xl:flex-row xl:items-center">
+        <p class="text-3xl font-semibold">
+          Nuevo recorrido
+        </p>
+        <UInput
+          trailing-icon="i-tabler-pencil"
+          placeholder="Nombre del recorrido"
+          size="md"
+          class="text-xl font-semibold w-64"
+        />
+      </div>
+
+      <UButton
+        trailing-icon="i-lucide-plus"
+        class="px-4 py-3 w-44 h-8 text-xs xl:w-48 xl:h-10 xl:text-sm"
+        @click="navigateToAddProperties"
+      >
+        Agregar propiedad
+      </UButton>
+    </div>
+
+    <!-- PARA SELECCIONAR CLIENTES: -->
+    <div>
+      <SelectClient />
+    </div>
+
+    <!-- CARDS CON DRAG & DROP PARA NUXT: -->
+    <div class="flex overflow-x-auto scroll-smooth scrollbar-thin scrollbar-track-transparent scrollbar-thumb-gray-300 hover:scrollbar-thumb-gray-400 gap-4 pb-2">
+      <div
+        v-for="(item, index) in allItems"
+        :key="`card-${item.id}`"
+        :data-card-index="index"
+        class="property-card w-80 shrink-0 transition-all duration-300 ease-in-out"
+        :class="{
+          'opacity-50 scale-95 rotate-1': isDragging && draggedIndex === index,
+          'hover:shadow-lg hover:-translate-y-1': !isDragging,
+        }"
+        draggable="false"
+        @dragstart="handleDragStart($event, index)"
+        @dragend="handleDragEnd"
+        @dragover="handleDragOver($event, index)"
+        @dragleave="handleDragLeave"
+        @drop="handleDrop($event, index)"
+      >
+        <UCard class="h-full border border-gray-200 hover:border-gray-300 transition-all duration-200">
+          <template #header>
+            <div class="relative flex justify-center items-center w-full h-32 bg-gradient-to-br from-gray-50 to-gray-100">
+              <div class="absolute top-3 right-3 flex gap-2 z-20">
+                <UButton
+                  icon="i-lucide-trash-2"
+                  size="md"
+                  color="error"
+                  variant="solid"
+                  class="hover:bg-red-700"
+                />
+
+                <!-- BOTÓN GRIP PARA DRAG & DROP -->
+                <UButton
+                  icon="i-tabler-grip-horizontal"
+                  size="md"
+                  color="neutral"
+                  variant="solid"
+                  class="grip-handle cursor-grab hover:cursor-grab active:cursor-grabbing hover:bg-gray-700 bg-gray-500"
+                  @mousedown="startDragFromButton($event, index)"
+                  @mouseup="endDragFromButton($event)"
+                  @mouseleave="endDragFromButton($event)"
+                />
+              </div>
+
+              <img
+                src="https://spike-nuxtjs-pro-main.netlify.app/images/backgrounds/man-working-on-laptop.png"
+                class="w-full h-full object-cover rounded-lg shadow-sm pointer-events-none"
+                alt="Imagen de propiedad"
+              >
+            </div>
+          </template>
+
+          <!-- Info de la propiedad: -->
+          <div class="space-y-2">
+            <h3 class="text-xl font-semibold text-gray-800">
+              {{ item.name }}
+            </h3>
+            <p class="text-sm text-gray-600">
+              Playa del Carmen, Quintana Roo
+            </p>
+            <p class="font-bold text-lg text-gray-800">
+              $ 420,000 USD
+            </p>
+          </div>
+
+          <!-- Info del recorrido: -->
+          <div class="border-t border-gray-200 mt-4 pt-4">
+            <div class="flex items-center gap-2 mb-3">
+              <p class="text-primary font-semibold">
+                Información del recorrido
+              </p>
+              <UModal
+                :close="{
+                  color: 'neutral',
+                  variant: 'ghost',
+                  class: 'rounded-full',
+                }"
+              >
+                <UButton
+                  icon="i-lucide-pencil-line"
+                  size="sm"
+                  color="primary"
+                  variant="soft"
+                />
+
+                <template #body>
+                  <div class="p-4">
+                    <UIcon
+                      name="i-lucide-settings-2"
+                      class="size-7 text-virture-500"
+                    />
+                    <div class="gap-1 my-4">
+                      <p class="text-lg font-semibold">
+                        Editar información de recorrido
+                      </p>
+                      <p class="text-sm text-gray-600">
+                        Llene el siguiente formulario para completar la información del recorrido
+                      </p>
+                    </div>
+
+                    <!-- inputs: -->
+                    <div class="gap-5">
+                      <div class="gap-2 mb-5">
+                        <p class="text-sm font-medium">
+                          Fecha
+                        </p>
+                        <UInput
+                          trailing-icon="i-material-symbols-calendar-month-outline"
+                          placeholder="dd/mm/aa"
+                          size="md"
+                          class="w-full"
+                        />
+                      </div>
+
+                      <div class="gap-2 mb-5">
+                        <p class="text-sm font-medium">
+                          Hora
+                        </p>
+                        <UInput
+                          trailing-icon="i-lucide-clock"
+                          placeholder="Ingrese la hora..."
+                          size="md"
+                          class="w-full"
+                        />
+                      </div>
+
+                      <div class="gap-2">
+                        <p class="text-sm font-medium">
+                          Ubicación
+                        </p>
+                        <UTextarea
+                          size="xl"
+                          class="w-full"
+                          placeholder="Ingrese la ubicación..."
+                        />
+                      </div>
+                    </div>
+
+                    <!-- boton: -->
+                    <div class="flex justify-center">
+                      <UButton
+                        label="Confirmar"
+                        size="lg"
+                        class="mt-6 rounded-md px-6 py-3 bg-primary-600 hover:bg-primary-700 transition-colors  w-full flex justify-center xl:text-s"
+                      />
+                    </div>
+                  </div>
+                </template>
+              </UModal>
+            </div>
+
+            <div class="space-y-3">
+              <div>
+                <p class="text-sm font-semibold text-gray-700">
+                  Fecha/hora asignada
+                </p>
+                <p class="text-xs text-gray-600">
+                  Martes, 10 de junio de 2025 - 03:35 PM
+                </p>
+              </div>
+
+              <div>
+                <p class="text-sm font-semibold text-gray-700">
+                  Ubicación
+                </p>
+                <p class="text-xs text-gray-600">
+                  Calle 10 Nte Bis Gonzalo Guerrero 77720 Playa del Carmen, Q.Roo
+                </p>
+              </div>
+            </div>
+          </div>
+        </UCard>
+      </div>
+    </div>
+
+    <div class="flex justify-between items-center">
+      <UButton
+        label="Regresar"
+        color="neutral"
+        variant="outline"
+        class="flex justify-center w-40 h-8 mb-2 mt-4 rounded-[6px] px-4 xl:w-44 xl:h-10"
+        @click="navigateBack"
+      />
+      <UButton
+        label="Iniciar recorrido"
+        class="flex justify-center w-40 h-8 mb-2 mt-4 rounded-[6px] px-4 xl:w-44 xl:h-10"
+      />
+    </div>
+  </section>
+</template>
+
+<style scoped>
+.property-card {
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+              opacity 0.3s ease,
+              box-shadow 0.3s ease;
+}
+
+.property-card.dragging {
+  opacity: 0.6;
+  transform: scale(0.98) rotate(2deg);
+  z-index: 1000;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+
+.property-card.drag-ready {
+  cursor: grabbing !important;
+  transform: scale(0.99);
+}
+
+.property-card.drop-indicator {
+  transform: scale(1.03);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.4);
+  border-radius: 12px;
+}
+
+.grip-handle {
+  transition: all 0.2s ease;
+}
+
+.grip-handle:hover {
+  transform: scale(1.1);
+}
+
+.grip-handle:active {
+  transform: scale(0.95);
+}
+
+@keyframes dragStart {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(0.98) rotate(2deg);
+  }
+}
+
+.property-card:hover:not(.dragging) {
+  transform: translateY(-4px);
+}
+
+.scrollbar-thin::-webkit-scrollbar {
+  height: 6px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background-color: #d1d5db;
+  border-radius: 3px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb:hover {
+  background-color: #9ca3af;
+}
+</style>
