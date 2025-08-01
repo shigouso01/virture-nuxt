@@ -1,22 +1,22 @@
 @import "tailwindcss";
 @import "@nuxt/ui";
 
-@theme static{
+@theme static {
   --color-virture: #7839cd;
   --color-primary: #7839cd;
-  --color-virture-50: #F8F5FD;
-  --color-virture-100: #F2EBFA;
-  --color-virture-200: #DDCEF3;
-  --color-virture-300: #C9B0EB;
-  --color-virture-400: #A174DC;
-  --color-virture-500: #7839CD;
-  --color-virture-600: #6C33B9;
-  --color-virture-700: #48227B;
-  --color-virture-800: #361A5C;
-  --color-virture-900: #24113E;
+  --color-virture-50: #f8f5fd;
+  --color-virture-100: #f2ebfa;
+  --color-virture-200: #ddcef3;
+  --color-virture-300: #c9b0eb;
+  --color-virture-400: #a174dc;
+  --color-virture-500: #7839cd;
+  --color-virture-600: #6c33b9;
+  --color-virture-700: #48227b;
+  --color-virture-800: #361a5c;
+  --color-virture-900: #24113e;
   --color-virture-950: #320f5c;
 
-   /* --ui-color-neutral: #f8fafc; */
+  /* --ui-color-neutral: #f8fafc; */
   /* --ui-color-neutral-50: #f8fafc; */
   /* --ui-color-neutral-100: #f5f3ff; */
   /* --ui-color-neutral-200: #e2e8f0; */
@@ -31,35 +31,84 @@
 
   --max-width-screen-2xl: 1536px;
 
-  --font-sans: 'Inter', 'Be Vietnam Pro', 'Funnel Sans', sans-serif;
+  --font-sans: "Inter", "Be Vietnam Pro", "Funnel Sans", sans-serif;
+}
+
+@theme default {
+  --text-color-dimmed: var(--ui-text-dimmed);
+  --text-color-muted: var(--ui-text-muted);
+  --text-color-toned: var(--ui-text-toned);
+  --text-color-default: var(--ui-text);
+  --text-color-highlighted: var(--ui-text-highlighted);
+  --text-color-inverted: var(--ui-text-inverted);
+  --background-color-default: var(--ui-bg);
+  --background-color-muted: var(--ui-bg-muted);
+  --background-color-elevated: var(--ui-bg-elevated);
+  --background-color-accented: var(--ui-bg-accented);
+  --background-color-inverted: var(--ui-bg-inverted);
+  --background-color-border: var(--ui-border);
+  --border-color-default: var(--ui-border);
+  --border-color-muted: var(--ui-border-muted);
+  --border-color-accented: var(--ui-border-accented);
+  --border-color-inverted: var(--ui-border-inverted);
+  --border-color-bg: var(--ui-bg);
+  --ring-color-default: var(--ui-border);
+  --ring-color-muted: var(--ui-border-muted);
+  --ring-color-accented: var(--ui-border-accented);
+  --ring-color-inverted: var(--ui-border-inverted);
+  --ring-color-bg: var(--ui-bg);
+  --ring-offset-color-default: var(--ui-border);
+  --ring-offset-color-muted: var(--ui-border-muted);
+  --ring-offset-color-accented: var(--ui-border-accented);
+  --ring-offset-color-inverted: var(--ui-border-inverted);
+  --ring-offset-color-bg: var(--ui-bg);
+  --divide-color-default: var(--ui-border);
+  --divide-color-muted: var(--ui-border-muted);
+  --divide-color-accented: var(--ui-border-accented);
+  --divide-color-inverted: var(--ui-border-inverted);
+  --divide-color-bg: var(--ui-bg);
+  --outline-color-default: var(--ui-border);
+  --outline-color-inverted: var(--ui-border-inverted);
+  --stroke-color-default: var(--ui-border);
+  --stroke-color-inverted: var(--ui-border-inverted);
+  --fill-color-default: var(--ui-border);
+  --fill-color-inverted: var(--ui-border-inverted);
 }
 
 :root {
   --ui-primary: var(--color-primary-500);
   --color-primary: var(--color-primary-500);
-  --ui-radius: 0.25rem;
+  --ui-radius: 0.3rem;
 }
 
 .light {
   --ui-text: #101010;
+  --ui-bg-scrollbar: oklch(70.5% 0.015 286.067);
 }
 
 .dark {
   --ui-primary: var(--color-primary-300);
   --color-primary: var(--color-primary-300);
+  --ui-bg-scrollbar: oklch(44.2% 0.017 285.786);
 }
 
-
 body {
-  padding-top: env(safe-area-inset-top); 
+  padding-top: env(safe-area-inset-top);
   padding-left: env(safe-area-inset-left);
   padding-right: env(safe-area-inset-right);
 }
 
-a {
-  -webkit-touch-callout: none; /* Safari */
-  -webkit-user-select: none;   /* Chrome, Safari */
-  -moz-user-select: none;      /* Firefox */
-  -ms-user-select: none;       /* Edge, IE */
-  user-select: none; 
+html {
+  scrollbar-width: thin;
+  scrollbar-color: var(--ui-bg-scrollbar) transparent;
+
 }
+
+a {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+

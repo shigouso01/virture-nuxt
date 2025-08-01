@@ -1,13 +1,15 @@
 import { signInWithEmailAndPassword } from 'firebase/auth';
-import type { DataUserResponse, User } from '~/types/auth';
+import type { DataUserResponse, User, Workspace } from '~/types/auth';
 import type { Status } from '~/types/global';
 
 export const useAuth = defineStore('auth', () => {
-  const { $virtureAuthFetch } = useNuxtApp();
+  const { $virtureApiAuthFetch } = useNuxtApp();
+  const permissionsStore = usePermissionsStore();
   const auth = useFirebaseAuth();
   const token = ref<string>();
   const status = ref<Status>('idle');
   const user = ref<User>();
+  const currentWorkspace = useCookie<Workspace | undefined>('current-workspace', { default: () => undefined });
 
   const login = async (request: { username: string; password: string }) => {
     status.value = 'idle';
@@ -16,8 +18,8 @@ export const useAuth = defineStore('auth', () => {
       status.value = 'loading';
       await signInWithEmailAndPassword(auth, request.username, request.password);
       token.value = await auth.currentUser?.getIdToken();
-      await getPermissionsUser();
       await getDataUser(auth.currentUser?.email ?? '');
+      await permissionsStore.getPermissionsUser();
       status.value = 'success';
       await navigateTo('/');
     }
@@ -28,11 +30,9 @@ export const useAuth = defineStore('auth', () => {
     }
   };
 
-  const getPermissionsUser = async () => {
-    return await $virtureAuthFetch('/permission');
-  };
   const getDataUser = async (email: string) => {
-    const response = await $virtureAuthFetch<DataUserResponse>(`/user/data/${email}`);
+    const response = await $virtureApiAuthFetch<DataUserResponse>(`/user/data/${email}`);
+    if (!currentWorkspace.value) currentWorkspace.value = response.workspaces[0];
     user.value = response;
     return response;
   };
@@ -46,5 +46,7 @@ export const useAuth = defineStore('auth', () => {
     token,
     user,
     logout,
+    workspaces: computed(() => user.value?.workspaces ?? []),
+    currentWorkspace,
   };
 });

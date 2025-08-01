@@ -36,12 +36,89 @@ export default defineAppConfig({
       slots: {
         base: 'cursor-pointer',
       },
+      variants: {
+        size: {
+          md: {
+            base: 'px-3 py-2 text-sm gap-1.5',
+          },
+        },
+      },
     },
     formField: {
       slots: {
         root: 'group',
-        label: 'group-focus-within:text-primary group-[.invalid]:text-red-500',
-        error: ' xs',
+        label: 'group-focus-within:text-primary group-[.invalid]:text-(--ui-error) group-[.opened]:text-primary',
+      },
+    },
+    table: {
+      slots: {
+        th: 'text-xs text-muted',
+        td: 'text-toned',
+      },
+    },
+    input: {
+      variants: {
+        size: {
+          xl: {
+            base: 'px-4 py-3',
+          },
+          lg: {
+            base: 'px-4 py-3',
+          },
+          md: {
+            base: 'px-3 py-2',
+          },
+        },
+      },
+    },
+    select: {
+      slots: {
+        base: 'group-[.opened]:ring-primary group-[.opened]:ring-2 group-focus-within:ring-2 group-focus-within:ring-primary',
+      },
+      variants: {
+        size: {
+          xl: {
+            base: 'px-4 py-3',
+            item: 'text-sm',
+          },
+          lg: {
+            base: 'px-4 py-3',
+          },
+          md: {
+            base: 'px-3 py-3',
+            item: 'py-3 px-2',
+          },
+        },
+      },
+    },
+    selectMenu: {
+      slots: {
+        base: 'group-[.opened]:ring-primary group-[.opened]:ring-2 group-focus-within:ring-2 group-focus-within:ring-primary relative',
+      },
+      variants: {
+        size: {
+          xl: {
+            base: 'px-4 py-3',
+            item: 'text-sm',
+          },
+          lg: {
+            base: 'px-4 py-3',
+          },
+          md: {
+            base: 'px-3 py-3',
+            item: 'py-2 px-2',
+          },
+        },
+      },
+    },
+    dropdownMenu: {
+      variants: {
+        size: {
+          lg: {
+            label: 'px-3',
+            item: 'p-3',
+          },
+        },
       },
     },
   },
