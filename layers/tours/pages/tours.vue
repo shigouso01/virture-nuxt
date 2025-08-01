@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import generalModule from './generalModule.vue';
+import home from './tours-home.vue';
 
 definePageMeta({
   auth: false,
@@ -7,5 +7,5 @@ definePageMeta({
 </script>
 
 <template>
-  <generalModule />
+  <home />
 </template>

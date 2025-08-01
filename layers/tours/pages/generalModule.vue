@@ -9,24 +9,53 @@ const openModal = ref(false);
 onMounted(() => {
   openModal.value = true;
 });
+interface PropertyItem {
+  id: number;
+  title: string;
+  ubication?: string;
+  price?: string;
+  date?: string;
+}
+
+const allItems = ref<PropertyItem[]>([
+  { id: 1, title: 'Casa en playa', ubication: 'Playa del Carmen', price: '$2,000,000', date: '2024-03-11' },
+  { id: 2, title: 'Departamento céntrico', ubication: 'Cancún', price: '$1,500,000', date: '2024-03-12' },
+  { id: 3, title: 'Villa con alberca', ubication: 'Tulum', price: '$3,500,000', date: '2024-03-13' },
+  { id: 4, title: 'Loft minimalista', ubication: 'Playa del Carmen', price: '$1,800,000', date: '2024-03-14' },
+  { id: 5, title: 'Aldea Coba III', ubication: 'Tulum', price: '$2,500,000', date: '2024-03-15' },
+  { id: 6, title: 'Ático moderno', ubication: 'Cancún', price: '$2,200,000', date: '2024-03-16' },
+  { id: 7, title: 'Casa de campo', ubication: 'Playa del Carmen', price: '$1,900,000', date: '2024-03-17' },
+  { id: 8, title: 'Penthouse con vista al mar', ubication: 'Tulum', price: '$4,000,000', date: '2024-03-18' },
+]);
+function updateItems(newItems: PropertyItem[]) {
+  allItems.value = newItems; // Actualiza el ref correctamente
+}
 
 const UButton = resolveComponent('UButton');
 const UDropdownMenu = resolveComponent('UDropdownMenu');
 
 const options = ref<DropdownMenuItem[]>([
   {
-    label: 'A-Z',
+    label: 'A-Z', click: () => ordenarPorNombre('az'),
   },
   {
-    label: 'Z-A',
+    label: 'Z-A', click: () => ordenarPorNombre('za'),
   },
-  /* {
-    label: 'Recorridos recientes', click: () => ordenarPorFecha('reciente'),
-  },
-  {
-    label: 'Recorridos antiguos', click: () => ordenarPorFecha('antigua'),
-  }, */
+
 ]);
+const ordenarPorNombre = (orden: 'az' | 'za') => {
+  allItems.value.sort((a, b) => {
+    const titleA = a.title.toLowerCase();
+    const titleB = b.title.toLowerCase();
+
+    if (orden === 'az') {
+      return titleA.localeCompare(titleB);
+    }
+    else {
+      return titleB.localeCompare(titleA);
+    }
+  });
+};
 </script>
 
 <template>
@@ -100,8 +129,15 @@ const options = ref<DropdownMenuItem[]>([
     </div>
 
     <div class="flex flex-col gap-4">
-      <div class="flex md:flex-row">
-        <Properties_Card />
+      <div class="flex flex-wrap gap-4">
+        <Properties_Card
+          v-for="(item, index) in allItems"
+          :key="item.id"
+          :item="item"
+          :index="index"
+          :all-items="allItems"
+          @update-items="updateItems"
+        />
       </div>
     </div>
   </div>

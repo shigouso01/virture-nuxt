@@ -67,7 +67,7 @@ const handleDrop = (event: DragEvent, dropIndex: number) => {
   if (draggedIndex.value !== -1 && draggedIndex.value !== dropIndex) {
     const items = [...unref(allItems)];
     const draggedItem = items[draggedIndex.value];
-
+    if (!draggedItem) return;
     items.splice(draggedIndex.value, 1);
 
     const newIndex = draggedIndex.value < dropIndex ? dropIndex - 1 : dropIndex;

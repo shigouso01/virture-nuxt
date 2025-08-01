@@ -57,7 +57,6 @@ export default defineNuxtConfig({
   i18n: {
     strategy: 'no_prefix',
     defaultLocale: 'es',
-    bundle: { optimizeTranslationDirective: false },
     locales: [
       { code: 'en', language: 'en-US', file: 'en.json', name: 'English' },
       { code: 'es', language: 'es-ES', file: 'es.json', name: 'Spanish' },

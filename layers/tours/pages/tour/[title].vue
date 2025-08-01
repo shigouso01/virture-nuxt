@@ -1,6 +1,8 @@
 <script setup lang="ts">
-import { h } from 'vue';
+import { h, ref } from 'vue';
+
 import type { TableColumn, DropdownMenuItem } from '@nuxt/ui';
+
 import AcceptableIcon from '~/assets/icons/acceptable.svg';
 import SatisfiedIcon from '~/assets/icons/satisfied.svg';
 import DissatisfiedIcon from '~/assets/icons/dissatisfied.svg';
