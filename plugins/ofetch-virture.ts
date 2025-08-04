@@ -9,6 +9,7 @@ export default defineNuxtPlugin(() => {
           const auth = useAuth();
           const token = await currentUser.value?.getIdToken();
           options.headers.set('Authorization', token ? `Bearer ${token}` : '');
+          options.headers.set('x-user-identifier', auth.user?._id ?? '');
           options.headers.set('x-workspace-identifier', auth.currentWorkspace?.idWorkspace ?? '');
         }
       },
