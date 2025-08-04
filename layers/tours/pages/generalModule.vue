@@ -31,6 +31,10 @@ function updateItems(newItems: PropertyItem[]) {
   allItems.value = newItems; // Actualiza el ref correctamente
 }
 
+definePageMeta({
+  auth: false,
+});
+
 const UButton = resolveComponent('UButton');
 const UDropdownMenu = resolveComponent('UDropdownMenu');
 

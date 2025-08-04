@@ -142,6 +142,11 @@ interface DialogData {
   message: string;
   title: string;
 }
+
+definePageMeta({
+  auth: false,
+});
+
 const exit: DialogData = {
   imagen: '/icons/exit-tour.svg',
   message: 'Su recorrido finalizará una vez que continue esta acción',
