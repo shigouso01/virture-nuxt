@@ -3,6 +3,7 @@ useHead({
   title: 'Home',
 });
 const user = useCurrentUser();
+const auth = useAuth();
 </script>
 
 <template>
@@ -11,5 +12,7 @@ const user = useCurrentUser();
     <pre class="text-sm mt-4">
       {{ user ?? 'No hay usuario' }}
     </pre>
+    <hr class="my-3">
+    <pre class="text-sm">{{ auth.user }}</pre>
   </section>
 </template>

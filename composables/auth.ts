@@ -8,7 +8,7 @@ export const useAuth = defineStore('auth', () => {
   const auth = useFirebaseAuth();
   const token = ref<string>();
   const status = ref<Status>('idle');
-  const user = ref<User>();
+  const user = useCookie<User | undefined>('user', { default: () => undefined });
   const currentWorkspace = useCookie<Workspace | undefined>('current-workspace', { default: () => undefined });
 
   const login = async (request: { username: string; password: string }) => {
