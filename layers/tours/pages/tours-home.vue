@@ -1,22 +1,26 @@
 <script setup lang="ts">
+import { useToursStore } from '../composable/tours';
+
 definePageMeta({
   auth: false,
 });
 
-const allItems = ref([
-  { id: 1, name: 'Casa en playa' },
-  { id: 2, name: 'Departamento céntrico' },
-  { id: 3, name: 'Villa con alberca' },
-  { id: 4, name: 'Loft minimalista' },
-  { id: 5, name: 'Aldea Coba III' },
-  { id: 6, name: 'Ático moderno' },
-]);
+const toursStore = useToursStore();
+
+// const allItems = ref([
+//   { id: 1, name: 'Casa en playa' },
+//   { id: 2, name: 'Departamento céntrico' },
+//   { id: 3, name: 'Villa con alberca' },
+//   { id: 4, name: 'Loft minimalista' },
+//   { id: 5, name: 'Aldea Coba III' },
+//   { id: 6, name: 'Ático moderno' },
+// ]);
 
 const search = ref('');
 
 const filteredItems = computed(() =>
-  allItems.value.filter(item =>
-    item.name.toLowerCase().includes(search.value.toLowerCase()),
+  toursStore.tours.filter(item =>
+    item._id.toLowerCase().includes(search.value.toLowerCase()),
   ),
 );
 
@@ -27,6 +31,8 @@ const navigateToNewYour = async () => {
 const navigateToGeneral = async () => {
   await navigateTo('/generalModule');
 };
+
+toursStore.getTours();
 </script>
 
 <template>
@@ -78,7 +84,7 @@ const navigateToGeneral = async () => {
 
           <div>
             <h3 class="text-base font-semibold">
-              {{ item.name }}
+              {{ item._id }}
             </h3>
           </div>
 
