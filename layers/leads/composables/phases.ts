@@ -1,5 +1,5 @@
-import type { OptionsRequest, Status } from '~/types/global';
 import type { LeadPhase } from '../types/phases';
+import type { OptionsRequest, Status } from '~/types/global';
 
 export const useLeadPhasesStore = defineStore('lead-phases', () => {
   const { $virtureApiAuthFetch } = useNuxtApp();

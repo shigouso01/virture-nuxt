@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { LogEntry } from '../types/assignment';
 import type { ButtonProps } from '@nuxt/ui';
+import type { LogEntry } from '../types/assignment';
 
 interface LogsModalProps {
   carouselName: string;

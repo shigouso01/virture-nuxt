@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { AssignmentUser } from '../../types/assignment';
 import draggable from 'vuedraggable';
+import type { AssignmentUser } from '../../types/assignment';
 
 interface Props {
   assignedBrokers: AssignmentUser[];

@@ -1,67 +1,3 @@
-<script lang="ts" setup>
-import { ref, onMounted, resolveComponent } from 'vue';
-
-import type { DropdownMenuItem } from '@nuxt/ui';
-import Properties_Card from '../components/Properties_Card.vue';
-// import ModalModificar from '../components/ModalModificar.vue';
-
-const openModal = ref(false);
-onMounted(() => {
-  openModal.value = true;
-});
-interface PropertyItem {
-  id: number;
-  title: string;
-  ubication?: string;
-  price?: string;
-  date?: string;
-}
-
-const allItems = ref<PropertyItem[]>([
-  { id: 1, title: 'Casa en playa', ubication: 'Playa del Carmen', price: '$2,000,000', date: '2024-03-11' },
-  { id: 2, title: 'Departamento céntrico', ubication: 'Cancún', price: '$1,500,000', date: '2024-03-12' },
-  { id: 3, title: 'Villa con alberca', ubication: 'Tulum', price: '$3,500,000', date: '2024-03-13' },
-  { id: 4, title: 'Loft minimalista', ubication: 'Playa del Carmen', price: '$1,800,000', date: '2024-03-14' },
-  { id: 5, title: 'Aldea Coba III', ubication: 'Tulum', price: '$2,500,000', date: '2024-03-15' },
-  { id: 6, title: 'Ático moderno', ubication: 'Cancún', price: '$2,200,000', date: '2024-03-16' },
-  { id: 7, title: 'Casa de campo', ubication: 'Playa del Carmen', price: '$1,900,000', date: '2024-03-17' },
-  { id: 8, title: 'Penthouse con vista al mar', ubication: 'Tulum', price: '$4,000,000', date: '2024-03-18' },
-]);
-function updateItems(newItems: PropertyItem[]) {
-  allItems.value = newItems; // Actualiza el ref correctamente
-}
-
-definePageMeta({
-  auth: false,
-});
-
-const UButton = resolveComponent('UButton');
-const UDropdownMenu = resolveComponent('UDropdownMenu');
-
-const options = ref<DropdownMenuItem[]>([
-  {
-    label: 'A-Z', click: () => ordenarPorNombre('az'),
-  },
-  {
-    label: 'Z-A', click: () => ordenarPorNombre('za'),
-  },
-
-]);
-const ordenarPorNombre = (orden: 'az' | 'za') => {
-  allItems.value.sort((a, b) => {
-    const titleA = a.title.toLowerCase();
-    const titleB = b.title.toLowerCase();
-
-    if (orden === 'az') {
-      return titleA.localeCompare(titleB);
-    }
-    else {
-      return titleB.localeCompare(titleA);
-    }
-  });
-};
-</script>
-
 <template>
   <div class="flex flex-col gap-5">
     <h2 class="text-xl md:text-3xl font-semibold mb-1">
@@ -133,16 +69,344 @@ const ordenarPorNombre = (orden: 'az' | 'za') => {
     </div>
 
     <div class="flex flex-col gap-4">
-      <div class="flex flex-wrap gap-4">
+      <div
+        v-for="(item, index) in allItems"
+        :key="`${item.id}-${index}`"
+        :data-card-index="index"
+        class="property-card w-full shrink-0 transition-all duration-300 ease-in-out"
+        draggable="false"
+        @dragstart="handleDragStart($event, index)"
+        @dragend="handleDragEnd"
+        @dragover="handleDragOver($event, index)"
+        @dragleave="handleDragLeave"
+        @drop="handleDrop($event, index)"
+      >
+        <div class="flex items-center justify-end">
+          <button
+            type="button"
+            draggable="false"
+            class="flex items-center justify-center cursor-grab border-2 border-transparent focus:border-[var(--color-primary)] hover:border-[var(--color-primary)] rounded transition-all duration-300 outline-none"
+            @mousedown="startDragFromButton($event, index)"
+            @mouseup="endDragFromButton($event)"
+            @mouseleave="endDragFromButton($event)"
+          >
+            <UIcon
+              name="grommet-icons:drag"
+              class="p-4 m-0.5 w-6 h-7 text-[#959595] rotate-90"
+            />
+          </button>
+        </div>
         <Properties_Card
-          v-for="(item, index) in allItems"
-          :key="item.id"
+          :key="`${item.id}-${index}`"
           :item="item"
           :index="index"
           :all-items="allItems"
-          @update-items="updateItems"
-        />
+        >
+          <div class="w-fit flex flex-col gap-2">
+            <div>
+              <h3 class="text-lg font-semibold dark:text-white">
+                Fecha/hora asignada
+              </h3>
+              <p class="break-words text-sm mb-1 tracking-tight text-gray-900 dark:text-white">
+                {{ item.date }}
+              </p>
+            </div>
+            <div>
+              <h3 class="text-lg font-semibold dark:text-white">
+                Ubicación
+              </h3>
+              <p class="break-words text-sm mb-1 tracking-tight text-gray-900 dark:text-white">
+                {{ item.ubication }}
+              </p>
+            </div>
+          </div>
+        </Properties_Card>
+        <div class="flex items-start justify-end">
+          <UButton
+            type="button"
+            class="rounded-full p-2 bg-white shadow-md  hover:bg-[var(--color-virture-50)]"
+            @click="reveal()"
+          >
+            <UIcon
+              name="lucide:trash-2"
+              class="text-red-500 cursor-pointer w-5 h-5"
+            />
+          </UButton>
+        </div>
       </div>
+      <!-- Modal advertencia de eliminar -->
+
+      <modalWarning
+        :title="alertDelete.title"
+        :message="alertDelete.message"
+        :revealed="isRevealed"
+        :image="alertDelete.imagen"
+        @confirm="confirm"
+        @cancel="cancel"
+      />
+      <AlertModal
+        :title="alertValidate.title"
+        :message="alertValidate.message"
+        :revealed="isRevealed"
+        :image="alertValidate.imagen"
+        @cancel="cancel"
+      />
     </div>
   </div>
 </template>
+
+<script lang="ts" setup>
+import { ref, onMounted, resolveComponent } from 'vue';
+import { useConfirmDialog } from '@vueuse/core';
+
+import type { DropdownMenuItem } from '@nuxt/ui';
+import Properties_Card from '../components/Properties_Card.vue';
+import modalWarning from '../components/ModalMessage.vue';
+import AlertModal from '../components/AlertModal.vue';
+// import ModalModificar from '../components/ModalModificar.vue';
+
+interface PropertyItem {
+  id: number;
+  title: string;
+  ubication?: string;
+  price?: string;
+  date?: string;
+}
+
+interface DialogData {
+  imagen: string;
+  message: string;
+  title: string;
+}
+const alertDelete: DialogData = {
+  imagen: 'icons/delete.svg',
+  message: 'Estos cambios no se pueden deshacer',
+  title: '¿Estás seguro de que deseas eliminar esta propiedad?',
+};
+const alertValidate: DialogData = {
+  imagen: 'icons/validation.svg',
+  title: '¡Operación realizada con éxito!',
+  message: 'gracias por su espera',
+
+};
+const {
+  isRevealed, /* if the modal is visible */
+  reveal,
+  confirm,
+  cancel,
+} = useConfirmDialog();
+
+const allItems = ref<PropertyItem[]>([
+  { id: 1, title: 'Casa en playa', ubication: 'Playa del Carmen', price: '$2,000,000', date: '2024-03-11' },
+  { id: 2, title: 'Departamento céntrico', ubication: 'Cancún', price: '$1,500,000', date: '2024-03-12' },
+  { id: 3, title: 'Villa con alberca', ubication: 'Tulum', price: '$3,500,000', date: '2024-03-13' },
+  { id: 4, title: 'Loft minimalista', ubication: 'Playa del Carmen', price: '$1,800,000', date: '2024-03-14' },
+  { id: 5, title: 'Aldea Coba III', ubication: 'Tulum', price: '$2,500,000', date: '2024-03-15' },
+  { id: 6, title: 'Ático moderno', ubication: 'Cancún', price: '$2,200,000', date: '2024-03-16' },
+  { id: 7, title: 'Casa de campo', ubication: 'Playa del Carmen', price: '$1,900,000', date: '2024-03-17' },
+  { id: 8, title: 'Penthouse con vista al mar', ubication: 'Tulum', price: '$4,000,000', date: '2024-03-18' },
+]);
+
+/* function updateItems(newItems: PropertyItem[]) {
+  allItems.value = newItems; // Actualiza el ref correctamente
+} */
+
+definePageMeta({
+  auth: false,
+});
+
+const UButton = resolveComponent('UButton');
+const UDropdownMenu = resolveComponent('UDropdownMenu');
+
+const options = ref<DropdownMenuItem[]>([
+  {
+    label: 'A-Z', click: () => ordenarPorNombre('az'),
+  },
+  {
+    label: 'Z-A', click: () => ordenarPorNombre('za'),
+  },
+
+]);
+const ordenarPorNombre = (orden: 'az' | 'za') => {
+  allItems.value.sort((a, b) => {
+    const titleA = a.title.toLowerCase();
+    const titleB = b.title.toLowerCase();
+
+    if (orden === 'az') {
+      return titleA.localeCompare(titleB);
+    }
+    else {
+      return titleB.localeCompare(titleA);
+    }
+  });
+};
+/* uso de drag */
+const draggedIndex = ref<number>(-1);
+const isDragging = ref<boolean>(false);
+
+const handleDragStart = (event: DragEvent, index: number) => {
+  draggedIndex.value = index;
+  isDragging.value = true;
+
+  if (event.dataTransfer) {
+    event.dataTransfer.effectAllowed = 'move';
+    event.dataTransfer.setData('text/html', '');
+  }
+
+  nextTick(() => {
+    const target = event.target as HTMLElement;
+    target.classList.add('dragging');
+  });
+};
+
+const handleDragEnd = (event: DragEvent) => {
+  isDragging.value = false;
+  draggedIndex.value = -1;
+
+  const target = event.target as HTMLElement;
+  target.classList.remove('dragging');
+
+  if (import.meta.client) {
+    document.querySelectorAll('.drop-indicator').forEach((el) => {
+      el.classList.remove('drop-indicator');
+    });
+  }
+};
+
+const handleDragOver = (event: DragEvent, index: number) => {
+  event.preventDefault();
+
+  if (draggedIndex.value !== index && draggedIndex.value !== -1) {
+    const target = event.currentTarget as HTMLElement;
+    target.classList.add('drop-indicator');
+  }
+};
+
+const handleDragLeave = (event: DragEvent) => {
+  const target = event.currentTarget as HTMLElement;
+  target.classList.remove('drop-indicator');
+};
+
+const handleDrop = (event: DragEvent, dropIndex: number) => {
+  event.preventDefault();
+
+  const target = event.currentTarget as HTMLElement;
+  target.classList.remove('drop-indicator');
+
+  if (draggedIndex.value !== -1 && draggedIndex.value !== dropIndex) {
+    const items = [...unref(allItems)];
+    const draggedItem = items[draggedIndex.value];
+    if (!draggedItem) return;
+    items.splice(draggedIndex.value, 1);
+
+    const newIndex = draggedIndex.value < dropIndex ? dropIndex - 1 : dropIndex;
+    items.splice(newIndex, 0, draggedItem);
+
+    allItems.value = items;
+  }
+};
+
+// Función para iniciar drag desde el botón grip
+const startDragFromButton = (event: Event, index: number) => {
+  const button = event.currentTarget as HTMLElement;
+  const card = button.closest('[data-card-index]') as HTMLElement;
+
+  if (card && import.meta.client) {
+    card.draggable = true;
+    card.classList.add('drag-ready');
+
+    draggedIndex.value = index;
+    isDragging.value = true;
+  }
+};
+
+const endDragFromButton = (event: Event) => {
+  const button = event.currentTarget as HTMLElement;
+  const card = button.closest('[data-card-index]') as HTMLElement;
+
+  if (card && import.meta.client) {
+    card.draggable = false;
+    card.classList.remove('drag-ready');
+  }
+};
+
+onMounted(() => {
+  if (import.meta.client) {
+    document.addEventListener('mouseup', () => {
+      const cards = document.querySelectorAll('[data-card-index]');
+      cards.forEach((card) => {
+        (card as HTMLElement).draggable = false;
+        card.classList.remove('drag-ready');
+      });
+    });
+  }
+});
+</script>
+
+<style scoped>
+.property-card {
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+              opacity 0.3s ease,
+              box-shadow 0.3s ease;
+}
+
+.property-card.dragging {
+  opacity: 0.6;
+  transform: scale(0.98) rotate(2deg);
+  z-index: 1000;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+
+.property-card.drag-ready {
+  cursor: grabbing !important;
+  transform: scale(0.99);
+}
+
+.property-card.drop-indicator {
+  transform: scale(1.03);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.4);
+  border-radius: 12px;
+}
+
+.grip-handle {
+  transition: all 0.2s ease;
+}
+
+.grip-handle:hover {
+  transform: scale(1.1);
+}
+
+.grip-handle:active {
+  transform: scale(0.95);
+}
+
+@keyframes dragStart {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(0.98) rotate(2deg);
+  }
+}
+
+.property-card:hover:not(.dragging) {
+  transform: translateY(-4px);
+}
+
+.scrollbar-thin::-webkit-scrollbar {
+  height: 6px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background-color: #d1d5db;
+  border-radius: 3px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb:hover {
+  background-color: #9ca3af;
+}
+</style>

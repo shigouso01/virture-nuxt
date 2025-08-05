@@ -1,5 +1,5 @@
-import type { Status } from '~/types/global';
 import type { Lead, LeadsQuery, LeadsResponse } from '../types/leads';
+import type { Status } from '~/types/global';
 
 export const useLeadsStore = defineStore('leads', () => {
   const { $virtureApiAuthFetch } = useNuxtApp();

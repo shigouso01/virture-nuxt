@@ -1,5 +1,5 @@
-import type { Status } from '~/types/global';
 import type { PropertiesQuery, PropertiesResponse, Property, PropertiesPagination } from '../types/properties';
+import type { Status } from '~/types/global';
 
 export const usePropertiesStore = defineStore('properties', () => {
   const { $virtureAuthFetch } = useNuxtApp();
