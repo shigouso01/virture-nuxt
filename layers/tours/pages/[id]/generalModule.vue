@@ -1,9 +1,19 @@
 <template>
-  <div class="flex flex-col gap-5">
-    <h2 class="text-xl md:text-3xl font-semibold mb-1">
-      Recorrido general
-    </h2>
-    <div class="w-full max-w-80 p-2 flex-col flex gap-2 border-b-2 pb-3 border-b-neutral-500">
+  <div class="flex flex-col gap-1">
+    <div class="flex justify-between items-center  pr-4">
+      <h2 class="text-xl md:text-3xl font-semibold mb-1">
+        Recorrido general
+      </h2>
+      <UButton
+        class=" text-white bg-purple-700 hover:bg-purple-800 focus:ring-3 focus:ring-purple-100 font-medium rounded-sm text-sm px-4 py-2.5 mb-2 dark:bg-purple-600 dark:hover:bg-purple-700 dark:focus:ring-purple-900"
+        @click="navigateBack"
+      >
+        <span class="flex items-center gap-2">
+          <span>ir a carousel</span>
+        </span>
+      </UButton>
+    </div>
+    <div class="w-full max-w-80 p-2 flex-col flex gap-2 border-b-2 mb-3 border-b-neutral-400">
       <h3 class="text-lg font-normal mb-1">
         Prospecto
       </h3>
@@ -55,8 +65,8 @@
         </UButton>
       </UDropdownMenu>
       <UButton
-        to="/responsive"
         class=" text-white bg-purple-700 hover:bg-purple-800 focus:ring-3 focus:ring-purple-100 font-medium rounded-sm text-sm px-4 py-2.5 mb-2 dark:bg-purple-600 dark:hover:bg-purple-700 dark:focus:ring-purple-900"
+        @click="navigateBack"
       >
         <span class="flex items-center gap-2">
           <span>agregar propiedad</span>
@@ -67,91 +77,98 @@
         </span>
       </UButton>
     </div>
-
-    <div class="flex flex-col gap-4">
-      <div
-        v-for="(item, index) in allItems"
-        :key="`${item.id}-${index}`"
-        :data-card-index="index"
-        class="property-card w-full shrink-0 transition-all duration-300 ease-in-out"
-        draggable="false"
-        @dragstart="handleDragStart($event, index)"
-        @dragend="handleDragEnd"
-        @dragover="handleDragOver($event, index)"
-        @dragleave="handleDragLeave"
-        @drop="handleDrop($event, index)"
-      >
-        <div class="flex items-center justify-end">
-          <button
-            type="button"
-            draggable="false"
-            class="flex items-center justify-center cursor-grab border-2 border-transparent focus:border-[var(--color-primary)] hover:border-[var(--color-primary)] rounded transition-all duration-300 outline-none"
-            @mousedown="startDragFromButton($event, index)"
-            @mouseup="endDragFromButton($event)"
-            @mouseleave="endDragFromButton($event)"
-          >
-            <UIcon
-              name="grommet-icons:drag"
-              class="p-4 m-0.5 w-6 h-7 text-[#959595] rotate-90"
-            />
-          </button>
-        </div>
-        <Properties_Card
+    <div class="max-h-[300px] overflow-y-auto overflow-x-hidden pr-2 scrollbar-thin">
+      <div class="flex flex-col gap-4">
+        <div
+          v-for="(item, index) in allItems"
           :key="`${item.id}-${index}`"
-          :item="item"
-          :index="index"
-          :all-items="allItems"
+          :data-card-index="index"
+          class="property-card w-full shrink-0 transition-all duration-300 ease-in-out"
+          draggable="false"
+          @dragstart="handleDragStart($event, index)"
+          @dragend="handleDragEnd"
+          @dragover="handleDragOver($event, index)"
+          @dragleave="handleDragLeave"
+          @drop="handleDrop($event, index)"
         >
-          <div class="w-fit flex flex-col gap-2">
-            <div>
-              <h3 class="text-lg font-semibold dark:text-white">
-                Fecha/hora asignada
-              </h3>
-              <p class="break-words text-sm mb-1 tracking-tight text-gray-900 dark:text-white">
-                {{ item.date }}
-              </p>
-            </div>
-            <div>
-              <h3 class="text-lg font-semibold dark:text-white">
-                Ubicación
-              </h3>
-              <p class="break-words text-sm mb-1 tracking-tight text-gray-900 dark:text-white">
-                {{ item.ubication }}
-              </p>
-            </div>
+          <div class="flex flex-col items-start gap-2">
+            <button
+              type="button"
+              draggable="false"
+              class="flex items-center justify-center cursor-grab border-2 border-transparent focus:border-[var(--color-primary)] hover:border-[var(--color-primary)] rounded transition-all duration-300 outline-none"
+              @mousedown="startDragFromButton($event, index)"
+              @mouseup="endDragFromButton($event)"
+              @mouseleave="endDragFromButton($event)"
+            >
+              <UIcon
+                name="grommet-icons:drag"
+                class="p-4 m-0.5 w-6 h-7 text-[#959595] rotate-90"
+              />
+            </button>
           </div>
-        </Properties_Card>
-        <div class="flex items-start justify-end">
-          <UButton
-            type="button"
-            class="rounded-full p-2 bg-white shadow-md  hover:bg-[var(--color-virture-50)]"
-            @click="reveal()"
+          <Properties_Card
+            :key="`${item.id}-${index}`"
+            :item="item"
+            :index="index"
+            :all-items="allItems"
           >
-            <UIcon
-              name="lucide:trash-2"
-              class="text-red-500 cursor-pointer w-5 h-5"
-            />
-          </UButton>
+            <div class="w-fit flex flex-col gap-2">
+              <div>
+                <h3 class="text-lg font-semibold dark:text-white">
+                  Fecha/hora asignada
+                </h3>
+                <p class="break-words text-sm mb-1 tracking-tight text-gray-900 dark:text-white">
+                  {{ item.date }}
+                </p>
+              </div>
+              <div>
+                <h3 class="text-lg font-semibold dark:text-white">
+                  Ubicación
+                </h3>
+                <p class="break-words text-sm mb-1 tracking-tight text-gray-900 dark:text-white">
+                  {{ item.ubication }}
+                </p>
+              </div>
+            </div>
+          </Properties_Card>
+          <div class="flex items-start justify-end">
+            <UButton
+              type="button"
+              class="rounded-full p-2 bg-white shadow-md  hover:bg-[var(--color-virture-50)]"
+              @click="reveal()"
+            >
+              <UIcon
+                name="lucide:trash-2"
+                class="text-red-500 cursor-pointer w-5 h-5"
+              />
+            </UButton>
+          </div>
         </div>
+        <!-- Modal advertencia de eliminar -->
+        <modalWarning
+          :title="alertDelete.title"
+          :message="alertDelete.message"
+          :revealed="isRevealed"
+          :image="alertDelete.imagen"
+          @confirm="confirm"
+          @cancel="cancel"
+        />
+        <AlertModal
+          :title="alertValidate.title"
+          :message="alertValidate.message"
+          :revealed="isRevealed"
+          :image="alertValidate.imagen"
+          @cancel="cancel"
+        />
       </div>
-      <!-- Modal advertencia de eliminar -->
-
-      <modalWarning
-        :title="alertDelete.title"
-        :message="alertDelete.message"
-        :revealed="isRevealed"
-        :image="alertDelete.imagen"
-        @confirm="confirm"
-        @cancel="cancel"
-      />
-      <AlertModal
-        :title="alertValidate.title"
-        :message="alertValidate.message"
-        :revealed="isRevealed"
-        :image="alertValidate.imagen"
-        @cancel="cancel"
-      />
     </div>
+    <UButton
+      label="Regresar"
+      color="neutral"
+      variant="outline"
+      class="flex justify-center w-40 h-8 mb-2 mt-4 rounded-[6px] px-4 xl:w-44 xl:h-10"
+      @click="navigateToNew"
+    />
   </div>
 </template>
 
@@ -160,11 +177,14 @@ import { ref, onMounted, resolveComponent } from 'vue';
 import { useConfirmDialog } from '@vueuse/core';
 
 import type { DropdownMenuItem } from '@nuxt/ui';
-import Properties_Card from '../components/Properties_Card.vue';
-import modalWarning from '../components/ModalMessage.vue';
-import AlertModal from '../components/AlertModal.vue';
 // import ModalModificar from '../components/ModalModificar.vue';
 
+const route = useRoute();
+console.log('id desde general' + route.params.id);
+
+const navigateToNew = async () => {
+  await navigateTo('/tours-home');
+};
 interface PropertyItem {
   id: number;
   title: string;
@@ -190,12 +210,15 @@ const alertValidate: DialogData = {
 
 };
 const {
-  isRevealed, /* if the modal is visible */
+  isRevealed, /* si el modal está visible */
   reveal,
   confirm,
   cancel,
 } = useConfirmDialog();
 
+const navigateBack = async () => {
+  await navigateTo('/tourCarousel/${id}');
+};
 const allItems = ref<PropertyItem[]>([
   { id: 1, title: 'Casa en playa', ubication: 'Playa del Carmen', price: '$2,000,000', date: '2024-03-11' },
   { id: 2, title: 'Departamento céntrico', ubication: 'Cancún', price: '$1,500,000', date: '2024-03-12' },

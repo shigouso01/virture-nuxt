@@ -1,5 +1,6 @@
 export default interface Tour {
   _id: string;
+  title: string;
   createBy: string;
   startTourAt: Date; // ISO date string
   status: TourStatus;
@@ -15,7 +16,10 @@ export default interface Tour {
   updatedAt: string; // ISO date string
   __v: number;
   workspace: string;
-
+  leadId: {
+    _id: string;
+    name: string;
+  };
 }
 
 export enum TourStatus {

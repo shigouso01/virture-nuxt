@@ -31,6 +31,8 @@ export const usePropertiesStore = defineStore('properties', () => {
     }
   };
 
+  //
+
   return {
     status,
     query,

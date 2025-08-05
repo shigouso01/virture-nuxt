@@ -1,6 +1,6 @@
 <script setup lang="ts">
 const emit = defineEmits<{
-  (e: 'confirm' | 'cancel'): void;
+  (e: 'cancel'): void;
 }>();
 defineProps<{
   image: string;

@@ -15,12 +15,17 @@
       </UButton>
     </div>
     <div class="grid md:grid-cols-3 gap-10">
-      <div class="w-fit h-[200px] md:h-[550px] overflow-auto md:overflow-y-auto   rounded-lg p-3 gap-3">
+      <div class="w-fit h-[300px] md:h-[530px] overflow-auto md:overflow-y-auto rounded-lg p-3 gap-6">
         <UStepper
           class="w-full"
           size="md"
           orientation="vertical"
-          :items="properties"
+          :items="properties.map((property, index) => ({
+            title: property.title,
+            description: property.ubication,
+            icon: 'lucide:home',
+            completed: index < 1, // Mark the first step as completed
+          }))"
         />
       </div>
 
@@ -41,7 +46,7 @@
                 </span>
 
                 <h3 class=" md:text-xl font-semibold tracking-tight text-gray-900 dark:text-white">
-                  Aldea coba
+                  {{ properties[0].title }}
                 </h3>
                 <p class="mb-1 text-sm">
                   Playa del Carmen, Quintana Roo
@@ -63,11 +68,41 @@
                   v-show="showInfo"
                   class="block md:hidden transition-all duration-300 ease-in-out"
                 >
-                  <slot-content />
+                  <div>
+                    <h3 class="text-lg font-semibold dark:text-white">
+                      Fecha/hora asignada
+                    </h3>
+                    <p class="break-words text-sm mb-1 tracking-tight text-gray-900 dark:text-white">
+                      {{ properties[0].date }}
+                    </p>
+                  </div>
+                  <div>
+                    <h3 class="text-lg font-semibold dark:text-white">
+                      Ubicación
+                    </h3>
+                    <p class="break-words text-sm mb-1 tracking-tight text-gray-900 dark:text-white">
+                      {{ properties[0].ubication }}
+                    </p>
+                  </div>
                 </div>
 
                 <div class="hidden md:block">
-                  <slot-content />
+                  <div>
+                    <h3 class="text-lg font-semibold dark:text-white">
+                      Fecha/hora asignada
+                    </h3>
+                    <p class="break-words text-sm mb-1 tracking-tight text-gray-900 dark:text-white">
+                      {{ properties[0].date }}
+                    </p>
+                  </div>
+                  <div>
+                    <h3 class="text-lg font-semibold dark:text-white">
+                      Ubicación
+                    </h3>
+                    <p class="break-words text-sm mb-1 tracking-tight text-gray-900 dark:text-white">
+                      {{ properties[0].ubication }}
+                    </p>
+                  </div>
                 </div>
               </div>
             </div>
@@ -120,21 +155,25 @@
       @confirm="dialogExit.confirm"
       @cancel="dialogExit.cancel"
     />
-    <ConfirmDialog
-      :title="feedback.title"
-      :message="feedback.message"
-      :revealed="dialogFeedback.isRevealed.value"
-      :image="feedback.imagen"
-      @confirm="dialogFeedback.confirm"
-      @cancel="dialogFeedback.cancel"
+    <DialogFinish
+      :title="finishTour.title"
+      :revealed="dialogFinish.isRevealed.value"
+      :image="finishTour.imagen"
+      @confirm="dialogFinish.confirm"
     />
+    <Modal_feedback :revealed="dialogFeedback.isRevealed.value" />
   </div>
 </template>
 
 <script setup lang="ts">
-import type { StepperItem } from '@nuxt/ui';
 import { useConfirmDialog } from '@vueuse/core';
 import ConfirmDialog from '../components/ModalMessage.vue';
+import DialogFinish from '../components/Modal_finish.vue';
+import { UseProperties } from '../utils/UseProperties';
+import Modal_feedback from '../components/Modal_feedback.vue';
+// import { PropertyStatus } from '~/layers/properties/types/properties';
+
+const properties = ref(UseProperties);
 // import AcceptableIcon from '~/assets/icons/finish-tour.svg';
 
 interface DialogData {
@@ -142,7 +181,10 @@ interface DialogData {
   message: string;
   title: string;
 }
-
+interface DialogDataFinish {
+  imagen: string;
+  title: string;
+}
 definePageMeta({
   auth: false,
 });
@@ -152,53 +194,13 @@ const exit: DialogData = {
   message: 'Su recorrido finalizará una vez que continue esta acción',
   title: '¿Estás seguro?',
 };
-const feedback: DialogData = {
+const finishTour: DialogDataFinish = {
   imagen: '/icons/finish-tour.svg',
-  message: 'gracias',
-  title: 'Tour finalizado',
+  title: 'Recorrido finalizado',
 };
 
 const showInfo = ref(false);
 const dialogExit = useConfirmDialog();
 const dialogFeedback = useConfirmDialog();
-
-const properties = ref<StepperItem[]>([
-  {
-    title: 'Aldea Coba III',
-    description: 'Playa del carmen, Cancun Quintana Roo',
-  },
-  {
-    title: 'Aldea Coba III',
-    description: 'Playa del carmen, Cancun Quintana Roo',
-  },
-  {
-    title: 'Aldea Coba III',
-    description: 'Playa del carmen, Cancun Quintana Roo',
-  },
-  {
-    title: 'Aldea Coba III',
-    description: 'Playa del carmen, Cancun Quintana Roo',
-  },
-  {
-    title: 'Aldea Coba III',
-    description: 'Playa del carmen, Cancun Quintana Roo',
-  },
-  {
-    title: 'Aldea Coba III',
-    description: 'Playa del carmen, Cancun Quintana Roo',
-  },
-  {
-    title: 'Aldea Coba III',
-    description: 'Playa del carmen, Cancun Quintana Roo',
-  },
-  {
-    title: 'Aldea Coba III',
-    description: 'Playa del carmen, Cancun Quintana Roo',
-  },
-  {
-    title: 'Aldea Coba III',
-    description: 'Playa del carmen, Cancun Quintana Roo',
-  },
-
-]);
+const dialogFinish = useConfirmDialog();
 </script>

@@ -120,6 +120,9 @@ onMounted(() => {
 const navigateBack = async () => {
   await navigateTo('/tours-home');
 };
+const navigateCarousel = async () => {
+  await navigateTo('/tourCarousel');
+};
 </script>
 
 <template>
@@ -150,7 +153,9 @@ const navigateBack = async () => {
     <div>
       <SelectClient />
     </div>
-
+    <h3 class="text-lg font-normal mb-1 border-b-3 border-gray-200 w-fit">
+      Propiedades del recorrido
+    </h3>
     <!-- CARDS CON DRAG & DROP PARA NUXT: -->
     <div class="flex overflow-x-auto scroll-smooth scrollbar-thin scrollbar-track-transparent scrollbar-thumb-gray-300 hover:scrollbar-thumb-gray-400 gap-4 pb-2">
       <div
@@ -336,6 +341,7 @@ const navigateBack = async () => {
       <UButton
         label="Iniciar recorrido"
         class="flex justify-center w-40 h-8 mb-2 mt-4 rounded-[6px] px-4 xl:w-44 xl:h-10"
+        @click="navigateCarousel"
       />
     </div>
   </section>

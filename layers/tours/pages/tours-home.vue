@@ -1,10 +1,6 @@
 <script setup lang="ts">
 import { useToursStore } from '../composable/tours';
 
-definePageMeta({
-  auth: false,
-});
-
 const toursStore = useToursStore();
 
 // const allItems = ref([
@@ -18,18 +14,31 @@ const toursStore = useToursStore();
 
 const search = ref('');
 
-const filteredItems = computed(() =>
-  toursStore.tours.filter(item =>
-    item._id.toLowerCase().includes(search.value.toLowerCase()),
+// Esperando carga de datos
+onMounted(async () => {
+  await toursStore.getTours();
+});
+const filteredItems = computed(() => {
+  const tours = toursStore.tours;
+  if (!Array.isArray(tours)) return [];
+
+  return tours.filter(t =>
+    t._id?.toLowerCase().includes(search.value.toLowerCase()),
+  );
+});
+// const _id = filteredItems.value.map(item => item._id);
+/* const filteredItems = computed(() =>
+  toursStore.tours.filter(t => t.name?.toLowerCase().includes(search.value.toLowerCase()),
   ),
-);
+
+); */
 
 const navigateToNewYour = async () => {
   await navigateTo('/new-tour');
 };
 
-const navigateToGeneral = async () => {
-  await navigateTo('/generalModule');
+const navigateToGeneral = async (id: string) => {
+  await navigateTo(`/${id}/generalModule`);
 };
 
 toursStore.getTours();
@@ -84,7 +93,7 @@ toursStore.getTours();
 
           <div>
             <h3 class="text-base font-semibold">
-              {{ item._id }}
+              {{ item.title }}
             </h3>
           </div>
 
@@ -99,7 +108,7 @@ toursStore.getTours();
 
             <div>
               <p class="text-sm font-medium">
-                cliente name
+                {{ item.leadId?.name || 'Nombre del usuario' }}
               </p>
               <p class="text-(--ui-text-muted) text-xs">
                 correo@email.com
@@ -113,7 +122,7 @@ toursStore.getTours();
                 label="Ir a la vista general"
                 size="lg"
                 class="mb-2 mt-4 rounded-[6px] px-4 w-full justify-center"
-                @click="navigateToGeneral"
+                @click="() => navigateToGeneral(item._id)"
               />
             </div>
           </template>

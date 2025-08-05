@@ -1,9 +1,14 @@
 <template>
   <section>
-    <div class="mb-2 max-w-full flex md:flex-row flex-col justify-between items-start gap-4">
-      <h2 class="text-xl md:text-3xl font-semibold mb-1">
-        Historial de recorridos
-      </h2>
+    <div class="mb-4 flex  justify-between gap-1">
+      <div class="flex flex-col">
+        <h2 class="text-xl md:text-3xl font-semibold mb-1">
+          Historial de recorridos
+        </h2>
+        <h3 class="md:text-lg  text-sm font-normal mb-1">
+          Consulta aqui todos los recorridos finalizados
+        </h3>
+      </div>
       <div
         class="relative w-full max-w-md hover:text-[var(--color-primary)]"
       >
@@ -19,10 +24,7 @@
         />
       </div>
     </div>
-    <div class="mb-3  flex flex-col gap-2">
-      <h3 class="text-lg font-normal mb-1">
-        Consulta aqui todos los recorridos finalizados
-      </h3>
+    <div class="mb-3 flex flex-col gap-4">
       <UDropdownMenu
         arrow
         :items="options"
@@ -60,6 +62,13 @@
         />
       </UCarousel>
     </div>
+    <UButton
+      label="Regresar"
+      color="neutral"
+      variant="outline"
+      class="flex justify-center w-40 h-8 mb-2 mt-4 rounded-[6px] px-4 xl:w-44 xl:h-10"
+      @click="navigateToNew"
+    />
   </section>
 </template>
 
@@ -68,6 +77,9 @@ import { ref, resolveComponent } from 'vue';
 import type { DropdownMenuItem } from '@nuxt/ui';
 import { UIcon } from '#components';
 
+const navigateToNew = async () => {
+  await navigateTo('/tours-home');
+};
 definePageMeta({
   auth: false,
 });

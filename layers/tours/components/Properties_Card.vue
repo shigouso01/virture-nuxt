@@ -25,12 +25,12 @@ const data = defineProps<{
         class="w-full max-w-max mx-6"
       >
         <template #default>
-          <div class="grid md:grid-cols-3 gap-3 w-full">
+          <div class="grid md:grid-cols-3 gap-3 w-fit">
             <img
               class="w-100 h-full object-cover rounded-lg"
               src="\images\propertie1.png"
             >
-            <div class="flex flex-col gap-2">
+            <div class="flex w-full flex-col gap-2">
               <span class="w-fit font-medium inline-flex items-center cursor-pointer text-xs px-2 py-1 rounded-md bg-primary/10 text-primary ring ring-inset ring-primary/25">
                 <span class="truncate" />
                 Rentas
