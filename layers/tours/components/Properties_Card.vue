@@ -6,15 +6,16 @@ const showInfo = ref(false);
 
 interface PropertyItem {
   id: number;
-  title: string;
+  name: string;
   price?: string;
-  // image: string;
+  imgUrl?: string;
 }
 const data = defineProps<{
   item: PropertyItem;
   index?: number;
   allItems?: PropertyItem[];
 }>();
+console.log('data', data.item);
 </script>
 
 <template>
@@ -27,8 +28,8 @@ const data = defineProps<{
         <template #default>
           <div class="grid md:grid-cols-3 gap-3 w-fit">
             <img
-              class="w-100 h-full object-cover rounded-lg"
-              src="\images\propertie1.png"
+              class="object-cover rounded-lg aspect-video"
+              :src=" data.item.imgUrl ?? '\images\propertie1.png'"
             >
             <div class="flex w-full flex-col gap-2">
               <span class="w-fit font-medium inline-flex items-center cursor-pointer text-xs px-2 py-1 rounded-md bg-primary/10 text-primary ring ring-inset ring-primary/25">
@@ -37,7 +38,7 @@ const data = defineProps<{
               </span>
 
               <h3 class=" md:text-xl font-semibold tracking-tight text-gray-900 dark:text-white">
-                {{ data.item.title }}
+                {{ data.item.name }}
               </h3>
 
               <h3 class=" md:text-xl font-semibold tracking-tight text-gray-900 dark:text-white">

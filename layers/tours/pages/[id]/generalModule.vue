@@ -1,5 +1,11 @@
 <template>
-  <div class="flex flex-col gap-1">
+  <div v-if="status !=='success'">
+    Cargando...
+  </div>
+  <div
+    v-else
+    class="flex flex-col gap-1"
+  >
     <div class="flex justify-between items-center  pr-4">
       <h2 class="text-xl md:text-3xl font-semibold mb-1">
         Recorrido general
@@ -37,7 +43,7 @@
 
         <div>
           <h4 class="text-sm font-semibold">
-            Usuario
+            {{ tour?.leadId?.name }}
           </h4>
           <h4 class="text-sm font-normal">
             correo
@@ -177,11 +183,13 @@ import { ref, onMounted, resolveComponent } from 'vue';
 import { useConfirmDialog } from '@vueuse/core';
 
 import type { DropdownMenuItem } from '@nuxt/ui';
+import { useTourDetail } from '../../composable/UseTourDetail';
 // import ModalModificar from '../components/ModalModificar.vue';
 
 const route = useRoute();
 console.log('id desde general' + route.params.id);
 
+const { tour, status } = useTourDetail(route.params.id as string);
 const navigateToNew = async () => {
   await navigateTo('/tours-home');
 };
@@ -219,16 +227,13 @@ const {
 const navigateBack = async () => {
   await navigateTo('/tourCarousel/${id}');
 };
-const allItems = ref<PropertyItem[]>([
-  { id: 1, title: 'Casa en playa', ubication: 'Playa del Carmen', price: '$2,000,000', date: '2024-03-11' },
-  { id: 2, title: 'Departamento céntrico', ubication: 'Cancún', price: '$1,500,000', date: '2024-03-12' },
-  { id: 3, title: 'Villa con alberca', ubication: 'Tulum', price: '$3,500,000', date: '2024-03-13' },
-  { id: 4, title: 'Loft minimalista', ubication: 'Playa del Carmen', price: '$1,800,000', date: '2024-03-14' },
-  { id: 5, title: 'Aldea Coba III', ubication: 'Tulum', price: '$2,500,000', date: '2024-03-15' },
-  { id: 6, title: 'Ático moderno', ubication: 'Cancún', price: '$2,200,000', date: '2024-03-16' },
-  { id: 7, title: 'Casa de campo', ubication: 'Playa del Carmen', price: '$1,900,000', date: '2024-03-17' },
-  { id: 8, title: 'Penthouse con vista al mar', ubication: 'Tulum', price: '$4,000,000', date: '2024-03-18' },
-]);
+const allItems = computed({
+  get: () => tour?.value?.propertiesData.map(p => ({ ...p, ...p.property })) ?? [],
+  set: (value) => {
+    if (!tour.value) return;
+    tour.value.propertiesData = value;
+  },
+});
 
 /* function updateItems(newItems: PropertyItem[]) {
   allItems.value = newItems; // Actualiza el ref correctamente
