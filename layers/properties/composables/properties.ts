@@ -31,7 +31,11 @@ export const usePropertiesStore = defineStore('properties', () => {
     }
   };
 
-  //
+  const getPropertyById = async (id: string): Promise<Property | null> => {
+    const data = await $virtureAuthFetch<Property | null>(`/propiedades/v1/find-one-by-id-private/${id}`);
+    if (data) return data;
+    return null;
+  };
 
   return {
     status,
@@ -40,5 +44,6 @@ export const usePropertiesStore = defineStore('properties', () => {
     properties,
     filteredProperties,
     propertiesPagination,
+    getPropertyById,
   };
 });
