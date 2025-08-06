@@ -1,13 +1,13 @@
 // exampleProperties.ts
 
-export type Property = {
-  id: number;
-  title: string;
-  price: number;
-  ubication: string;
-  image: string;
-  date: string;
-};
+ type Property = {
+   id: number;
+   title: string;
+   price: number;
+   ubication: string;
+   image: string;
+   date: string;
+ };
 
 export const UseProperties: Property[] = [
   {

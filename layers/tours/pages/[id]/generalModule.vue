@@ -1,6 +1,9 @@
 <template>
   <div v-if="status !=='success'">
-    Cargando...
+    <loadingTour
+      :image="loading.image"
+      :revealed="loading.revealed"
+    />
   </div>
   <div
     v-else
@@ -72,7 +75,7 @@
       </UDropdownMenu>
       <UButton
         class=" text-white bg-purple-700 hover:bg-purple-800 focus:ring-3 focus:ring-purple-100 font-medium rounded-sm text-sm px-4 py-2.5 mb-2 dark:bg-purple-600 dark:hover:bg-purple-700 dark:focus:ring-purple-900"
-        @click="navigateBack"
+        @click="() => navigateBack"
       >
         <span class="flex items-center gap-2">
           <span>agregar propiedad</span>
@@ -124,7 +127,7 @@
                   Fecha/hora asignada
                 </h3>
                 <p class="break-words text-sm mb-1 tracking-tight text-gray-900 dark:text-white">
-                  {{ item.date }}
+                  {{ item.updatedAt }}
                 </p>
               </div>
               <div>
@@ -132,7 +135,7 @@
                   Ubicación
                 </h3>
                 <p class="break-words text-sm mb-1 tracking-tight text-gray-900 dark:text-white">
-                  {{ item.ubication }}
+                  {{ item.location.address }}
                 </p>
               </div>
             </div>
@@ -181,26 +184,40 @@
 <script lang="ts" setup>
 import { ref, onMounted, resolveComponent } from 'vue';
 import { useConfirmDialog } from '@vueuse/core';
-
 import type { DropdownMenuItem } from '@nuxt/ui';
+import { useToursStore } from '../../composable/tours';
+import loadingTour from '../../components/loadingTourHome.vue';
+
 import { useTourDetail } from '../../composable/UseTourDetail';
 // import ModalModificar from '../components/ModalModificar.vue';
 
 const route = useRoute();
-console.log('id desde general' + route.params.id);
+// console.log('id desde general' + route.params.id);
 
+const toursStore = useToursStore();
 const { tour, status } = useTourDetail(route.params.id as string);
 const navigateToNew = async () => {
   await navigateTo('/tours-home');
 };
-interface PropertyItem {
+const navigateBack = async () => {
+  await navigateTo(`/tourCarousel/${route.params.id}`);
+};
+/* interface PropertyItem {
   id: number;
   title: string;
   ubication?: string;
   price?: string;
   date?: string;
 }
-
+*/
+interface loadingProps {
+  image: string;
+  revealed: boolean;
+}
+const loading: loadingProps = {
+  image: '/icons/satisfied.svg',
+  revealed: true,
+};
 interface DialogData {
   imagen: string;
   message: string;
@@ -224,9 +241,6 @@ const {
   cancel,
 } = useConfirmDialog();
 
-const navigateBack = async () => {
-  await navigateTo('/tourCarousel/${id}');
-};
 const allItems = computed({
   get: () => tour?.value?.propertiesData.map(p => ({ ...p, ...p.property })) ?? [],
   set: (value) => {
@@ -235,6 +249,10 @@ const allItems = computed({
   },
 });
 
+/* const navigateBack = async (id: string) => {
+  await navigateTo(`/tourCarousel/${id}`);
+}; */
+toursStore.getTours();
 /* function updateItems(newItems: PropertyItem[]) {
   allItems.value = newItems; // Actualiza el ref correctamente
 } */
@@ -257,8 +275,8 @@ const options = ref<DropdownMenuItem[]>([
 ]);
 const ordenarPorNombre = (orden: 'az' | 'za') => {
   allItems.value.sort((a, b) => {
-    const titleA = a.title.toLowerCase();
-    const titleB = b.title.toLowerCase();
+    const titleA = a.name?.toLocaleLowerCase() ?? '';
+    const titleB = b.name?.toLowerCase() ?? '';
 
     if (orden === 'az') {
       return titleA.localeCompare(titleB);

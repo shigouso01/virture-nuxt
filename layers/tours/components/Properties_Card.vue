@@ -1,21 +1,17 @@
 <script setup lang="ts">
 import { ref } from 'vue';
+import type { Property } from '~/layers/properties/types/properties';
 // import { button } from '#build/ui';
 
 const showInfo = ref(false);
 
-interface PropertyItem {
-  id: number;
-  name: string;
-  price?: string;
-  imgUrl?: string;
-}
 const data = defineProps<{
-  item: PropertyItem;
+  item: Property;
   index?: number;
-  allItems?: PropertyItem[];
+  allItems?: Property[];
 }>();
 console.log('data', data.item);
+const regex = /(<([^>]+)>)/gi;
 </script>
 
 <template>
@@ -34,15 +30,15 @@ console.log('data', data.item);
             <div class="flex w-full flex-col gap-2">
               <span class="w-fit font-medium inline-flex items-center cursor-pointer text-xs px-2 py-1 rounded-md bg-primary/10 text-primary ring ring-inset ring-primary/25">
                 <span class="truncate" />
-                Rentas
+                {{ data.item.propertyType }}
               </span>
 
               <h3 class=" md:text-xl font-semibold tracking-tight text-gray-900 dark:text-white">
                 {{ data.item.name }}
               </h3>
 
-              <h3 class=" md:text-xl font-semibold tracking-tight text-gray-900 dark:text-white">
-                {{ data.item.price }}
+              <h3 class=" text-sm tracking-tight text-gray-500 dark:text-white whitespace-pre-wrap line-clamp-3 overflow-ellipsis">
+                {{ data.item.description.replace(regex, '') }} <!---->
               </h3>
             </div>
 

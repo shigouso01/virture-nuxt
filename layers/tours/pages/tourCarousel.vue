@@ -171,10 +171,13 @@ import ConfirmDialog from '../components/ModalMessage.vue';
 import DialogFinish from '../components/Modal_finish.vue';
 import { UseProperties } from '../utils/UseProperties';
 import Modal_feedback from '../components/Modal_feedback.vue';
+// import { useToursStore } from '../composable/tours';
 // import { PropertyStatus } from '~/layers/properties/types/properties';
 
 const properties = ref(UseProperties);
 // import AcceptableIcon from '~/assets/icons/finish-tour.svg';
+
+// const toursStore = useToursStore();
 
 interface DialogData {
   imagen: string;

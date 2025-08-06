@@ -1,5 +1,6 @@
 import type Tour from '../types/tours';
 import { useToursStore } from './tours';
+import type { Property } from '~/layers/properties/types/properties';
 import type { Status } from '~/types/global';
 
 type PropertyDataDetail = Tour['propertiesData'][0] & {
@@ -19,6 +20,7 @@ export const useTourDetail = (id: string) => {
     status.value = 'loading';
     tour.value = await getTourById(id) as unknown as TourDetail;
     status.value = 'success';
+    // propertyStatus.value = tour.value.propertiesData.map((item) => ({
   });
 
   return {

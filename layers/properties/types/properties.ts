@@ -31,9 +31,12 @@ export interface Property {
   land: number;
   construction: number;
   propertyType: PropertyType;
-  location: Location;
+  location: {
+    address: string;
+
+  };
   estimatedDelivery: string;
-  contractType: ContractType[];
+  contractType: ContractType;
   amenities: [];
   mainPropertyName: string;
   mainPropertyId: string;

@@ -19,8 +19,8 @@ const items = ref<NavigationMenuItem[][]>([
     {
       label: 'Recorridos',
       icon: 'subway:location-3',
-      to: '/tours',
-      value: 'tours',
+      to: '/tour',
+      value: 'tour',
     },
     {
       label: 'Leads',

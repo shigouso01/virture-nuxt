@@ -26,10 +26,10 @@ export const useToursStore = defineStore('tours', () => {
     const data = await $virtureApiAuthFetch<Tour>(`tours/get-tour/${id}`);
 
     if (!data) return null;
-    const propertiesData = await Promise.all(data.propertiesData.map(async (propertyData) => {
+    const propertiesData = await Promise.all(data.propertiesData.map(async (propertyData) => { // saca todos las propiedades con all
       const property = await getPropertyById(propertyData.propertyId);
       return {
-        ...propertyData,
+        ...propertyData, // carga los datos y los agrega en un solo objeto
         property,
       };
     }));

@@ -1,16 +1,11 @@
 <script setup lang="ts">
+// import { useConfirmDialog } from '@vueuse/core';
 import { useToursStore } from '../composable/tours';
+import loadingTour from '../components/loadingTourHome.vue';
 
+// const route = useRoute();
 const toursStore = useToursStore();
-
-// const allItems = ref([
-//   { id: 1, name: 'Casa en playa' },
-//   { id: 2, name: 'Departamento céntrico' },
-//   { id: 3, name: 'Villa con alberca' },
-//   { id: 4, name: 'Loft minimalista' },
-//   { id: 5, name: 'Aldea Coba III' },
-//   { id: 6, name: 'Ático moderno' },
-// ]);
+// const { status } = useTourDetail(route.params.id as string);
 
 const search = ref('');
 
@@ -41,11 +36,31 @@ const navigateToGeneral = async (id: string) => {
   await navigateTo(`/${id}/generalModule`);
 };
 
-toursStore.getTours();
+// toursStore.getTours();
+
+interface loadingProps {
+  image: string;
+  revealed: boolean;
+}
+const loading: loadingProps = {
+  image: '/icons/satisfied.svg',
+  revealed: true,
+};
+// const DialogLoading = useConfirmDialog();
 </script>
 
 <template>
-  <section class="flex flex-col gap-6 p-6">
+  <div v-if="toursStore.status !=='success'">
+    <loadingTour
+      :image="loading.image"
+      :revealed="loading.revealed"
+    />
+  </div>
+
+  <section
+    v-else
+    class="flex flex-col gap-6 p-6"
+  >
     <div class="flex justify-between items-center">
       <p class="text-2xl font-semibold xl:text-3xl">
         Tus recorridos
