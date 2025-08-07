@@ -3,11 +3,11 @@ import { useToursStore } from './tours';
 import type { Property } from '~/layers/properties/types/properties';
 import type { Status } from '~/types/global';
 
-type PropertyDataDetail = Tour['propertiesData'][0] & {
+type PropertyDataDetail = Tour['propertiesData'][0] & { // esta estructura es para utilizar la propiedad de "Property"
   property: Property;
 };
 
-interface TourDetail extends Omit<Tour, 'propertiesData'> {
+interface TourDetail extends Omit<Tour, 'propertiesData'> { // aqui se declaran las variables gracias a interface que se pueden reutilizar
   propertiesData: PropertyDataDetail[];
 }
 

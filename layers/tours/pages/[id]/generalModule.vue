@@ -18,7 +18,7 @@
         @click="navigateBack"
       >
         <span class="flex items-center gap-2">
-          <span>ir a carousel</span>
+          <span>iniciar carousel</span>
         </span>
       </UButton>
     </div>
@@ -100,57 +100,60 @@
           @dragleave="handleDragLeave"
           @drop="handleDrop($event, index)"
         >
-          <div class="flex flex-col items-start gap-2">
-            <button
-              type="button"
-              draggable="false"
-              class="flex items-center justify-center cursor-grab border-2 border-transparent focus:border-[var(--color-primary)] hover:border-[var(--color-primary)] rounded transition-all duration-300 outline-none"
-              @mousedown="startDragFromButton($event, index)"
-              @mouseup="endDragFromButton($event)"
-              @mouseleave="endDragFromButton($event)"
-            >
-              <UIcon
-                name="grommet-icons:drag"
-                class="p-4 m-0.5 w-6 h-7 text-[#959595] rotate-90"
-              />
-            </button>
-          </div>
-          <Properties_Card
-            :key="`${item.id}-${index}`"
-            :item="item"
-            :index="index"
-            :all-items="allItems"
-          >
-            <div class="w-fit flex flex-col gap-2">
-              <div>
-                <h3 class="text-lg font-semibold dark:text-white">
-                  Fecha/hora asignada
-                </h3>
-                <p class="break-words text-sm mb-1 tracking-tight text-gray-900 dark:text-white">
-                  {{ item.updatedAt }}
-                </p>
-              </div>
-              <div>
-                <h3 class="text-lg font-semibold dark:text-white">
-                  Ubicación
-                </h3>
-                <p class="break-words text-sm mb-1 tracking-tight text-gray-900 dark:text-white">
-                  {{ item.location.address }}
-                </p>
-              </div>
+          <div class="flex flex-row items-start gap-1">
+            <div class="py-24">
+              <button
+                type="button"
+                draggable="false"
+                class="flex items-center justify-center cursor-grab border-2 border-transparent focus:border-[var(--color-primary)] hover:border-[var(--color-primary)] rounded transition-all duration-300 outline-none"
+                @mousedown="startDragFromButton($event, index)"
+                @mouseup="endDragFromButton($event)"
+                @mouseleave="endDragFromButton($event)"
+              >
+                <UIcon
+                  name="grommet-icons:drag"
+                  class="p-4 m-0.5 w-6 h-7 text-[#959595] rotate-90"
+                />
+              </button>
             </div>
-          </Properties_Card>
-          <div class="flex items-start justify-end">
-            <UButton
-              type="button"
-              class="rounded-full p-2 bg-white shadow-md  hover:bg-[var(--color-virture-50)]"
-              @click="reveal()"
+
+            <Properties_Card
+              :key="`${item.id}-${index}`"
+              :item="item"
+              :index="index"
+              :all-items="allItems"
             >
-              <UIcon
-                name="lucide:trash-2"
-                class="text-red-500 cursor-pointer w-5 h-5"
-              />
-            </UButton>
+              <div class="w-fit flex flex-col gap-2">
+                <div>
+                  <h3 class="text-lg font-semibold dark:text-white">
+                    Fecha/hora asignada
+                  </h3>
+                  <p class="break-words text-sm mb-1 tracking-tight text-gray-900 dark:text-white">
+                    {{ item.updatedAt }}
+                  </p>
+                </div>
+                <div>
+                  <h3 class="text-lg font-semibold dark:text-white">
+                    Ubicación
+                  </h3>
+                  <p class="break-words text-sm mb-1 tracking-tight text-gray-900 dark:text-white">
+                    {{ item.location.address }}
+                  </p>
+                </div>
+              </div>
+            </Properties_Card>
+            <div class="flex items-start justify-end">
+              <UButton
+                type="button"
+                class="rounded-full p-2 bg-white shadow-md  hover:bg-[var(--color-virture-50)]"
+                @click="reveal()"
+              >
+                <UIcon
+                  name="lucide:trash-2"
+                  class="text-red-500 cursor-pointer w-5 h-5"
+                />
+              </UButton>
+            </div>
           </div>
         </div>
         <!-- Modal advertencia de eliminar -->
@@ -200,7 +203,7 @@ const navigateToNew = async () => {
   await navigateTo('/tours-home');
 };
 const navigateBack = async () => {
-  await navigateTo(`/tourCarousel/${route.params.id}`);
+  await navigateTo('tourCarousel/'); // si lo pones al final el slash lo complementa
 };
 /* interface PropertyItem {
   id: number;
