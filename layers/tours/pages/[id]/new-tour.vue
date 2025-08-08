@@ -1,19 +1,40 @@
 <script setup lang="ts">
+import { useToursStore } from '../../composable/tours';
+import { useTourDetail } from '../../composable/UseTourDetail';
+
 definePageMeta({
   auth: false,
 });
+const route = useRoute();
+// const id = route.params.id as string;
+const regex = /(<([^>]+)>)/gi;
 
-const allItems = ref([
+/* const allItems = ref([
   { id: 1, name: 'Casa en playa' },
   { id: 2, name: 'Departamento céntrico' },
   { id: 3, name: 'Villa con alberca' },
   { id: 4, name: 'Loft minimalista' },
   { id: 5, name: 'Aldea Coba III' },
   { id: 6, name: 'Ático moderno' },
-]);
+]); */
 
+/* const navigateToGeneral = async (id: string) => {
+  await navigateTo(`/${id}/generalModule`);
+}; */
 const draggedIndex = ref<number>(-1);
 const isDragging = ref<boolean>(false);
+
+function formatDateTime(dateString: string) {
+  const date = new Date(dateString);
+  return date.toLocaleString('es-ES', {
+    day: '2-digit',
+    month: 'short',
+    year: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: false,
+  });
+}
 
 const handleDragStart = (event: DragEvent, index: number) => {
   draggedIndex.value = index;
@@ -30,20 +51,19 @@ const handleDragStart = (event: DragEvent, index: number) => {
   });
 };
 
-const handleDragEnd = (event: DragEvent) => {
-  isDragging.value = false;
-  draggedIndex.value = -1;
+const toursStore = useToursStore();
+const { tour } = useTourDetail(route.params.id as string);
 
-  const target = event.target as HTMLElement;
-  target.classList.remove('dragging');
+const allItems = computed({
+  get: () => tour?.value?.propertiesData.map(p => ({ ...p, ...p.property })) ?? [],
+  set: (value) => {
+    if (!tour.value) return;
+    tour.value.propertiesData = value;
+  },
+});
+toursStore.getTours();
 
-  if (import.meta.client) {
-    document.querySelectorAll('.drop-indicator').forEach((el) => {
-      el.classList.remove('drop-indicator');
-    });
-  }
-};
-
+// TODO EL DRAG
 const handleDragOver = (event: DragEvent, index: number) => {
   event.preventDefault();
 
@@ -100,6 +120,19 @@ const endDragFromButton = (event: Event) => {
     card.classList.remove('drag-ready');
   }
 };
+const handleDragEnd = (event: DragEvent) => {
+  isDragging.value = false;
+  draggedIndex.value = -1;
+
+  const target = event.target as HTMLElement;
+  target.classList.remove('dragging');
+
+  if (import.meta.client) {
+    document.querySelectorAll('.drop-indicator').forEach((el) => {
+      el.classList.remove('drop-indicator');
+    });
+  }
+};
 
 const navigateToAddProperties = async () => {
   await navigateTo('/add-properties');
@@ -119,9 +152,6 @@ onMounted(() => {
 
 const navigateBack = async () => {
   await navigateTo('/tours-home');
-};
-const navigateCarousel = async () => {
-  await navigateTo('/tourCarousel');
 };
 </script>
 
@@ -160,7 +190,7 @@ const navigateCarousel = async () => {
     <div class="flex overflow-x-auto scroll-smooth scrollbar-thin scrollbar-track-transparent scrollbar-thumb-gray-300 hover:scrollbar-thumb-gray-400 gap-4 pb-2">
       <div
         v-for="(item, index) in allItems"
-        :key="`card-${item.id}`"
+        :key="`card-${item._id}`"
         :data-card-index="index"
         class="property-card w-80 shrink-0 transition-all duration-300 ease-in-out"
         :class="{
@@ -174,7 +204,10 @@ const navigateCarousel = async () => {
         @dragleave="handleDragLeave"
         @drop="handleDrop($event, index)"
       >
-        <UCard class="h-full border border-gray-200 hover:border-gray-300 transition-all duration-200">
+        <UCard
+          class="h-full border p-3 border-gray-200 hover:border-gray-300 transition-all duration-200"
+          :items="item"
+        >
           <template #header>
             <div class="relative flex justify-center items-center w-full h-32 bg-gradient-to-br from-gray-50 to-gray-100">
               <div class="absolute top-3 right-3 flex gap-2 z-20">
@@ -198,30 +231,29 @@ const navigateCarousel = async () => {
                   @mouseleave="endDragFromButton($event)"
                 />
               </div>
-
-              <img
-                src="https://spike-nuxtjs-pro-main.netlify.app/images/backgrounds/man-working-on-laptop.png"
-                class="w-full h-full object-cover rounded-lg shadow-sm pointer-events-none"
-                alt="Imagen de propiedad"
-              >
+              <div>
+                <img
+                  :src="item.imgUrl ?? '\images\propertie1.png'"
+                  alt="Imagen de propiedad"
+                  class="w-[400px] h-[160px]  object-cover rounded-lg"
+                >
+              </div>
             </div>
           </template>
 
           <!-- Info de la propiedad: -->
           <div class="space-y-2">
-            <h3 class="text-xl font-semibold text-gray-800">
+            <h3 class="text-xl font-semibold">
               {{ item.name }}
             </h3>
-            <p class="text-sm text-gray-600">
-              Playa del Carmen, Quintana Roo
-            </p>
-            <p class="font-bold text-lg text-gray-800">
-              $ 420,000 USD
+
+            <p class=" text-sm tracking-tight light:text-gray-500 dark:text-gray-500 whitespace-pre-wrap line-clamp-3 overflow-ellipsis">
+              {{ item.description.replace(regex, '') }} <!-- para quitar espacios -->
             </p>
           </div>
 
           <!-- Info del recorrido: -->
-          <div class="border-t border-gray-200 mt-4 pt-4">
+          <div class="text-white border-t border-gray-200 mt-4 pt-4">
             <div class="flex items-center gap-2 mb-3">
               <p class="text-primary font-semibold">
                 Información del recorrido
@@ -308,11 +340,11 @@ const navigateCarousel = async () => {
 
             <div class="space-y-3">
               <div>
-                <p class="text-sm font-semibold text-gray-700">
+                <p class="text-sm font-semibold text-white">
                   Fecha/hora asignada
                 </p>
-                <p class="text-xs text-gray-600">
-                  Martes, 10 de junio de 2025 - 03:35 PM
+                <p class="text-xs text-white">
+                  {{ formatDateTime(item.createdAt) }}
                 </p>
               </div>
 
@@ -321,7 +353,7 @@ const navigateCarousel = async () => {
                   Ubicación
                 </p>
                 <p class="text-xs text-gray-600">
-                  Calle 10 Nte Bis Gonzalo Guerrero 77720 Playa del Carmen, Q.Roo
+                  {{ item.location.address }}
                 </p>
               </div>
             </div>
@@ -339,9 +371,8 @@ const navigateCarousel = async () => {
         @click="navigateBack"
       />
       <UButton
-        label="Iniciar recorrido"
+        label="iniciar recorrido"
         class="flex justify-center w-40 h-8 mb-2 mt-4 rounded-[6px] px-4 xl:w-44 xl:h-10"
-        @click="navigateCarousel"
       />
     </div>
   </section>

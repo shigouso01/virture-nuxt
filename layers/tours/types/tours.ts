@@ -15,11 +15,13 @@ export default interface Tour {
   createdAt: string; // ISO date string
   updatedAt: string; // ISO date string
   __v: number;
-  workspace: string;
   leadId: {
     _id: string;
     name: string;
+    phone: string;
+    email: string;
   };
+  workspace: string;
 }
 
 export enum TourStatus {

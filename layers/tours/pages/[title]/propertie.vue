@@ -3,12 +3,13 @@ import { h, ref } from 'vue';
 
 import type { TableColumn, DropdownMenuItem } from '@nuxt/ui';
 
-import AcceptableIcon from '~/assets/icons/acceptable.svg';
-import SatisfiedIcon from '~/assets/icons/satisfied.svg';
-import DissatisfiedIcon from '~/assets/icons/dissatisfied.svg';
+import AcceptableIcon from 'public/icons/acceptable.svg';
+import SatisfiedIcon from 'public/icons/satisfied.svg';
+import DissatisfiedIcon from 'public/icons/dissatisfied.svg';
 
 const route = useRoute();
 const title = route.params.title;
+// const id = route.params.id;
 // const UBadge = resolveComponent('UBadge');
 const UDropdownMenu = resolveComponent('UDropdownMenu');
 
@@ -23,8 +24,8 @@ definePageMeta({
 });
 
 const iconMap = {
-  bueno: AcceptableIcon as string,
-  regular: SatisfiedIcon as string,
+  bueno: SatisfiedIcon as string,
+  regular: AcceptableIcon as string,
   malo: DissatisfiedIcon as string,
 };
 type Properties = {
@@ -32,7 +33,7 @@ type Properties = {
   date: string;
   hour: string;
   // status: 'paid' | 'failed' | 'refunded';
-  price: string;
+  description: string;
   location: string;
   feedback: string;
   symbol: string; // 'satisfecho' | 'aceptable' | 'insatisfecho'
@@ -40,29 +41,29 @@ type Properties = {
 
 const data = ref<Properties[]>([
   {
-    name: 'Aldea Coba III',
-    date: '2024-03-11T15:38:00',
-    hour: '15:30:00',
-    price: '250000',
-    location: 'Calle 10 Nte Bis Gonzalo Guerrero',
+    name: 'CAVI',
+    date: '2024-04-11T15:38:00',
+    hour: '09:22:00',
+    description: 'La casa se encuentra dividida en 2 plantas...',
+    location: 'CALLE MONTES PIRINEOS 22',
     feedback: 'Buen inmueble, acogedor',
     symbol: iconMap.bueno,
   },
   {
-    name: 'Puerto cancún',
-    date: '2024-03-11T10:00:00',
-    hour: '15:30:00',
-    price: '243000',
-    location: 'Calle 10 Nte Bis Gonzalo Guerrero',
+    name: 'LORADA',
+    date: '2024-08-04T10:00:00',
+    hour: '12:27:00',
+    description: 'LORADOEL MEJOR LUGAR PARA VIVIR...',
+    location: 'LORETO 1 RESIDENCIAL AQUA',
     feedback: 'No me gustó mucho',
     symbol: iconMap.malo,
   },
   {
-    name: 'Puerto cancún',
-    date: '2024-03-11T10:00:00',
+    name: 'TRIBEVI',
+    date: '2024-07-21T10:00:00',
     hour: '15:30:00',
-    price: '243000',
-    location: 'Calle 10 Nte Bis Gonzalo Guerrero',
+    description: 'TRIBEVIEste lindo departamento se encuentra en “Residencial...',
+    location: 'TORRE 7, DEP. B, TERCER PISO',
     feedback: 'No me gustó mucho',
     symbol: iconMap.regular,
   },
@@ -98,8 +99,8 @@ const columns: TableColumn<Properties>[] = [
     },
   },
   {
-    accessorKey: 'price',
-    header: 'Precios',
+    accessorKey: 'description',
+    header: 'descripción',
   },
   {
     accessorKey: 'location',
@@ -144,8 +145,8 @@ const columns: TableColumn<Properties>[] = [
         <div class="flex flex-row gap-3">
           <NuxtImg
             v-slot="{ src, isLoaded, imgAttrs }"
-            src="https://placehold.co/40x40"
-            alt="usuario"
+            src="https://spike-nuxtjs-pro-main.netlify.app/images/profile/user3.jpg"
+            alt="Susana Ramirez"
             width="40"
             height="40"
             :custom="true"
@@ -161,10 +162,10 @@ const columns: TableColumn<Properties>[] = [
 
           <div>
             <h4 class="text-sm font-semibold">
-              Usuario
+              Susana Ramirez
             </h4>
             <h4 class="text-sm font-normal">
-              correo
+              susana@gmail.com
             </h4>
           </div>
         </div>

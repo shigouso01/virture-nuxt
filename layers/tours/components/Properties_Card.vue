@@ -10,7 +10,6 @@ const data = defineProps<{
   index?: number;
   allItems?: Property[];
 }>();
-console.log('data', data.item);
 const regex = /(<([^>]+)>)/gi;
 </script>
 
@@ -22,7 +21,7 @@ const regex = /(<([^>]+)>)/gi;
         class="w-full max-w-max mx-6"
       >
         <template #default>
-          <div class="grid md:grid-cols-3 gap-3 w-fit">
+          <div class="grid md:grid-cols-3 m-2 gap-3 w-fit">
             <img
               class="object-cover rounded-lg aspect-video"
               :src=" data.item.imgUrl ?? '\images\propertie1.png'"
@@ -38,7 +37,7 @@ const regex = /(<([^>]+)>)/gi;
               </h3>
 
               <h3 class=" text-sm tracking-tight text-gray-500 dark:text-white whitespace-pre-wrap line-clamp-3 overflow-ellipsis">
-                {{ data.item.description.replace(regex, '') }} <!---->
+                {{ data.item.description.replace(regex, '') }} <!-- para quitar espacios -->
               </h3>
             </div>
 

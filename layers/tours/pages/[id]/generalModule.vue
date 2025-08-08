@@ -29,7 +29,7 @@
       <div class="flex flex-row gap-3">
         <NuxtImg
           v-slot="{ src, isLoaded, imgAttrs }"
-          src="https://placehold.co/40x40"
+          src="https://spike-nuxtjs-pro-main.netlify.app/images/profile/user3.jpg"
           alt="usuario"
           width="40"
           height="40"
@@ -129,7 +129,7 @@
                     Fecha/hora asignada
                   </h3>
                   <p class="break-words text-sm mb-1 tracking-tight text-gray-900 dark:text-white">
-                    {{ item.updatedAt }}
+                    {{ formatDateTime(item.updatedAt) }}
                   </p>
                 </div>
                 <div>
@@ -142,35 +142,45 @@
                 </div>
               </div>
             </Properties_Card>
-            <div class="flex items-start justify-end">
+            <div class="flex flex-col items-start gap-3 justify-end">
               <UButton
                 type="button"
-                class="rounded-full p-2 bg-white shadow-md  hover:bg-[var(--color-virture-50)]"
-                @click="reveal()"
+                class="rounded-full p-2 bg-white shadow-md hover:bg-[var(--color-virture-50)]"
+                @click="dialogDelete.reveal()"
               >
                 <UIcon
                   name="lucide:trash-2"
                   class="text-red-500 cursor-pointer w-5 h-5"
                 />
               </UButton>
+              <UButton
+                type="button"
+                class="rounded-full p-2 bg-white shadow-md hover:bg-[var(--color-virture-50)]"
+                @click="dialogValidate.reveal()"
+              >
+                <UIcon
+                  name="lucide:edit-2"
+                  class="text-primary cursor-pointer w-5 h-5"
+                />
+              </UButton>
             </div>
           </div>
         </div>
         <!-- Modal advertencia de eliminar -->
-        <modalWarning
+        <ModalDelete
           :title="alertDelete.title"
           :message="alertDelete.message"
-          :revealed="isRevealed"
+          :revealed="dialogDelete.isRevealed.value"
           :image="alertDelete.imagen"
-          @confirm="confirm"
-          @cancel="cancel"
+          @confirm="dialogDelete.confirm"
+          @cancel="dialogDelete.cancel"
         />
         <AlertModal
           :title="alertValidate.title"
           :message="alertValidate.message"
-          :revealed="isRevealed"
+          :revealed="dialogValidate.isRevealed.value"
           :image="alertValidate.imagen"
-          @cancel="cancel"
+          @cancel="dialogValidate.cancel"
         />
       </div>
     </div>
@@ -190,7 +200,7 @@ import { useConfirmDialog } from '@vueuse/core';
 import type { DropdownMenuItem } from '@nuxt/ui';
 import { useToursStore } from '../../composable/tours';
 import loadingTour from '../../components/loadingTourHome.vue';
-
+import ModalDelete from '../../components/ModalMessage.vue';
 import { useTourDetail } from '../../composable/UseTourDetail';
 // import ModalModificar from '../components/ModalModificar.vue';
 
@@ -205,14 +215,19 @@ const navigateToNew = async () => {
 const navigateBack = async () => {
   await navigateTo('tourCarousel/'); // si lo pones al final el slash lo complementa
 };
-/* interface PropertyItem {
-  id: number;
-  title: string;
-  ubication?: string;
-  price?: string;
-  date?: string;
+
+function formatDateTime(dateString: string) {
+  const date = new Date(dateString);
+  return date.toLocaleString('es-ES', {
+    day: '2-digit',
+    month: 'short',
+    year: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: false,
+  });
 }
-*/
+
 interface loadingProps {
   image: string;
   revealed: boolean;
@@ -227,22 +242,25 @@ interface DialogData {
   title: string;
 }
 const alertDelete: DialogData = {
-  imagen: 'icons/delete.svg',
+  imagen: '/icons/delete.svg',
   message: 'Estos cambios no se pueden deshacer',
   title: '¿Estás seguro de que deseas eliminar esta propiedad?',
 };
-const alertValidate: DialogData = {
-  imagen: 'icons/validation.svg',
+/* const alertValidate: DialogData = {
+  imagen: '/icons/validation.svg',
   title: '¡Operación realizada con éxito!',
   message: 'gracias por su espera',
 
+}; */
+
+const alertValidate: DialogData = {
+  imagen: '/icons/edit.svg',
+  title: '¡Editado correctamente!',
+  message: 'Los cambios se guardaron con éxito',
+
 };
-const {
-  isRevealed, /* si el modal está visible */
-  reveal,
-  confirm,
-  cancel,
-} = useConfirmDialog();
+const dialogDelete = useConfirmDialog();
+const dialogValidate = useConfirmDialog();
 
 const allItems = computed({
   get: () => tour?.value?.propertiesData.map(p => ({ ...p, ...p.property })) ?? [],

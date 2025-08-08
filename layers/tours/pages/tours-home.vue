@@ -1,13 +1,10 @@
 <script setup lang="ts">
-// import { useConfirmDialog } from '@vueuse/core';
 import { useToursStore } from '../composable/tours';
 import loadingTour from '../components/loadingTourHome.vue';
 
 // const route = useRoute();
-const toursStore = useToursStore();
-// const { status } = useTourDetail(route.params.id as string);
-
 const search = ref('');
+const toursStore = useToursStore();
 
 // Esperando carga de datos
 onMounted(async () => {
@@ -21,16 +18,6 @@ const filteredItems = computed(() => {
     t._id?.toLowerCase().includes(search.value.toLowerCase()),
   );
 });
-// const _id = filteredItems.value.map(item => item._id);
-/* const filteredItems = computed(() =>
-  toursStore.tours.filter(t => t.name?.toLowerCase().includes(search.value.toLowerCase()),
-  ),
-
-); */
-
-const navigateToNewYour = async () => {
-  await navigateTo('/new-tour');
-};
 
 const navigateToGeneral = async (id: string) => {
   await navigateTo(`/${id}/generalModule`);
@@ -46,7 +33,17 @@ const loading: loadingProps = {
   image: '/icons/satisfied.svg',
   revealed: true,
 };
-// const DialogLoading = useConfirmDialog();
+
+function formatDate(dateString: string) {
+  return new Date(dateString).toLocaleDateString('es-MX', {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+  });
+}
+const navigateToNewTour = async (id: string) => {
+  await navigateTo(`/${id}/new-tour`);
+};
 </script>
 
 <template>
@@ -68,7 +65,7 @@ const loading: loadingProps = {
       <UButton
         trailing-icon="i-lucide-plus"
         class="text-xs w-36 h-8 px-4 py-3 flex justify-center xl:text-sm xl:w-44 xl:h-10"
-        @click="navigateToNewYour"
+        @click="() => navigateToNewTour(filteredItems[0]._id)"
       >
         Crear recorrido
       </UButton>
@@ -83,6 +80,12 @@ const loading: loadingProps = {
         class="w-52 h-8 xl:w-64 xl:h-10"
       />
     </div>
+    <UButton
+      class="text-xs w-36 h-8 px-4 py-3 flex justify-center xl:text-sm xl:w-44 xl:h-10"
+      :disabled="filteredItems.length === 0"
+      :to="'/tourHistory'"
+      label="ir a historial"
+    />
 
     <div>
       <UCarousel
@@ -106,29 +109,32 @@ const loading: loadingProps = {
             </div>
           </template>
 
-          <div>
+          <div class="flex flex-col gap-3">
             <h3 class="text-base font-semibold">
               {{ item.title }}
             </h3>
-          </div>
 
-          <div class="flex items-center gap-2 mt-4">
-            <div class="w-8 h-8 rounded-full overflow-hidden">
-              <img
-                src="https://spike-nuxtjs-pro-main.netlify.app/images/profile/user3.jpg"
-                alt="foto de perfil"
-                class="w-full h-full object-cover"
-              >
-            </div>
+            <div class="flex items-center gap-2">
+              <div class="w-8 h-8 rounded-full overflow-hidden">
+                <img
+                  src="https://spike-nuxtjs-pro-main.netlify.app/images/profile/user3.jpg"
+                  alt="foto de perfil"
+                  class="w-full h-full object-cover"
+                >
+              </div>
 
-            <div>
-              <p class="text-sm font-medium">
-                {{ item.leadId?.name || 'Nombre del usuario' }}
-              </p>
-              <p class="text-(--ui-text-muted) text-xs">
-                correo@email.com
-              </p>
+              <div>
+                <p class="text-sm font-medium">
+                  {{ item.leadId?.name || '' }}
+                </p>
+                <p class="text-(--ui-text-muted) text-xs">
+                  {{ item.leadId?.email || 'susanaRamirez30@gmail.com' }}
+                </p>
+              </div>
             </div>
+            <p class=" text-sm">
+              Creado el {{ formatDate(item.createdAt) || 'Fecha creada' }}
+            </p>
           </div>
 
           <template #footer>

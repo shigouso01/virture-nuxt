@@ -27,7 +27,7 @@ function cancel() {
       name="fade-zoom"
       appear
     >
-      <div class="bg-white dark:bg-gray-800 md:ml-12 md:mr-12 ml-15 mr-15 p-8 rounded-lg shadow-lg max-w-sm w-full flex flex-col items-center gap-4">
+      <div class="bg-white text-center dark:bg-gray-800 md:ml-12 md:mr-12 ml-15 mr-15 p-8 rounded-lg shadow-lg max-w-sm w-full flex flex-col items-center gap-4">
         <img
           class="md:h-25 md:w-25 w-22 h-22"
           :src="image"

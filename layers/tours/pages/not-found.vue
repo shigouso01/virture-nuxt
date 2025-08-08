@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import iconRuta from '../assets/icons/iconohome2.svg';
+// import iconRuta from '../assets/icons/iconohome2.svg';
 
 definePageMeta({
   auth: false,
@@ -9,7 +9,7 @@ definePageMeta({
 <template>
   <section class="flex flex-col items-center justify-center h-screen gap-3.5 text-center">
     <img
-      :src="iconRuta"
+      src="/icons/iconohome2.svg"
       alt="Ícono de recorrido"
       class="w-36 h-36 xl:w-56 y-56"
     >

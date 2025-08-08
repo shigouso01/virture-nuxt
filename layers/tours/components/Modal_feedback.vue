@@ -18,7 +18,7 @@ watch(open, (val) => {
 });
 const handleClick = () => {
   emit('next-step-button');
-  open.value = false;
+  // open.value = false;
 };
 </script>
 

@@ -100,7 +100,7 @@
                       Fecha/hora asignada
                     </h3>
                     <p class="break-words text-sm mb-1 tracking-tight text-gray-900 dark:text-white">
-                      {{ tour?.propertiesData[currentStep]?.updatedAt }}
+                      {{ formatDateTime(tour?.propertiesData[currentStep]?.updatedAt) }}
                     </p>
                   </div>
                   <div>
@@ -138,7 +138,7 @@
       />
       <div
         class="relative text-[var(--color-virture-500)] py-1.5 px-3 bg-transparent rounded-2xl cursor-pointer group"
-        @click="dialogExit.reveal()"
+        @click="dialogFinish.reveal()"
       >
         <span class="relative z-10">finalizar recorrido</span>
 
@@ -146,16 +146,6 @@
           class="absolute left-0 bottom-0 h-[2px] w-0 bg-[var(--color-virture-500)] transition-all duration-300 group-hover:w-full"
         />
       </div>
-      <UButton
-        class="relative text-[var(--color-virture-500)] py-1.5 px-3 bg-transparent rounded-2xl cursor-pointer group"
-        to="/pruebaUstepper"
-      >
-        <span class="relative z-10">finalizar recorrido</span>
-
-        <span
-          class="absolute left-0 bottom-0 h-[2px] w-0 bg-[var(--color-virture-500)] transition-all duration-300 group-hover:w-full"
-        />
-      </UButton>
     </div>
     <!-- ModalVerification / -->
     <ConfirmDialog
@@ -222,6 +212,18 @@ const dialogFinish = useConfirmDialog();
 
 const currentStep = ref(0);
 // const currentStepIndex = ref(0);
+
+function formatDateTime(dateString: string) {
+  const date = new Date(dateString);
+  return date.toLocaleString('es-ES', {
+    day: '2-digit',
+    month: 'short',
+    year: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: false,
+  });
+}
 
 const goToNextStep = () => {
   if (
