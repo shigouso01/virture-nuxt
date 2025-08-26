@@ -1,11 +1,11 @@
 <template>
-  <section>
+  <section class="flex flex-col gap-6 pt-2">
     <div class="mb-4 flex  justify-between gap-1">
-      <div class="flex flex-col">
+      <div class="flex flex-col w-full">
         <h2 class="text-xl md:text-3xl font-semibold mb-1">
           Historial de recorridos
         </h2>
-        <h3 class="md:text-lg  text-sm font-normal mb-1">
+        <h3 class="md:text-lg  text-sm w-fit font-normal mb-1">
           Consulta aqui todos los recorridos finalizados
         </h3>
       </div>
@@ -52,12 +52,12 @@
         arrows
         :items="filteredItems"
         :ui="{
-          item: ' max-w-[500px] min-w-[400px] basis-1/3 shrink-0 gap-10',
+          item: ' max-w-auto min-w-auto basis-1/4 shrink-0 gap-2',
         }"
       >
         <UCard
           variant="soft"
-          class="w-fit h-fit border-2 border-white/50 hover:border-white/80 ease-in-out transition-all "
+          class="w-[350px] h-full border-2 border-white/50 hover:border-white/90 ease-in-out transition-all"
         >
           <template #default>
             <div class=" flex flex-col gap-4 w-full h-fit">
@@ -118,7 +118,7 @@
       label="Regresar"
       color="neutral"
       variant="outline"
-      class="flex justify-center w-40 h-8 mb-2 mt-4 rounded-[6px] px-4 xl:w-44 xl:h-10"
+      class="flex justify-center w-40 h-8 mb-2 mt-8 rounded-[6px] px-4 xl:w-44 xl:h-10"
       @click="navigateToNew"
     />
   </section>
@@ -127,7 +127,7 @@
 <script setup lang="ts">
 import { ref, resolveComponent } from 'vue';
 import type { DropdownMenuItem } from '@nuxt/ui';
-import { useToursStore } from '../composable/tours';
+import { useToursStore } from '../composables/tours';
 import { UIcon } from '#components';
 
 const toursStore = useToursStore();

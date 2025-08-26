@@ -12,7 +12,7 @@
       </h2>
       <UButton
         class="h-fit w-fit text-white bg-purple-700 hover:bg-purple-800 focus:ring-3 focus:ring-purple-100 font-medium rounded-md text-sm md:px-5 md:py-2.5 mb-1 dark:bg-purple-600 dark:hover:bg-purple-700 dark:focus:ring-purple-900"
-        @click="dialogExit.reveal()"
+        @click="navigateTo(`/${id}/generalModule`)"
       >
         <span class="flex items-center gap-2">
           <span>ir a recorrido general</span>
@@ -24,6 +24,7 @@
       <div class="w-fit h-[300px] md:h-[530px] overflow-auto md:overflow-y-auto rounded-lg p-3 gap-6">
         <UStepper
           v-model="currentStep"
+          :disabled="true"
           class="w-full"
           size="md"
           orientation="vertical"
@@ -134,11 +135,11 @@
     <div class="flex flex-col items-center justify-center w-full gap-1">
       <Modal_feedback
         v-model="showFeedbackModal"
-        @next-step-button="goToNextStep"
+        @next-step-button="goToNextStep()"
       />
       <div
         class="relative text-[var(--color-virture-500)] py-1.5 px-3 bg-transparent rounded-2xl cursor-pointer group"
-        @click="dialogFinish.reveal()"
+        @click="dialogExit.reveal()"
       >
         <span class="relative z-10">finalizar recorrido</span>
 
@@ -153,7 +154,6 @@
       :message="exit.message"
       :revealed="dialogExit.isRevealed.value"
       :image="exit.imagen"
-      @confirm="dialogExit.confirm"
       @cancel="dialogExit.cancel"
     />
     <DialogFinish
@@ -167,22 +167,37 @@
 
 <script setup lang="ts">
 import { useConfirmDialog } from '@vueuse/core';
-import ConfirmDialog from '../../components/ModalMessage.vue';
+import ConfirmDialog from '../../components/ModalExitTour.vue';
 import DialogFinish from '../../components/Modal_finish.vue';
-// import { UseProperties } from '../../utils/UseProperties';
 import Modal_feedback from '../../components/Modal_feedback.vue';
-import { useTourDetail } from '../../composable/UseTourDetail';
+import { useTourDetail } from '../../composables/UseTourDetail';
 // import { useToursStore } from '../composable/tours';
 // import { PropertyStatus } from '~/layers/properties/types/properties';
 
 const regex = /(<([^>]+)>)/gi;
-// const properties = ref(UseProperties);
-// import AcceptableIcon from '~/assets/icons/finish-tour.svg';
 
-// const toursStore = useToursStore();
 const route = useRoute();
+const id = route.params.id;
 const { tour, status } = useTourDetail(route.params.id as string);
 
+// avanzar al siguiente paso:
+const goToNextStep = () => {
+  if (
+    tour.value
+    && currentStep.value < tour.value.propertiesData.length - 1
+  ) {
+    currentStep.value++;
+  }
+};
+const currentStep = ref(0);
+const currentProperty = computed(() => {
+  if (!tour.value) return null;
+  return tour.value.propertiesData[currentStep.value];
+});
+
+definePageMeta({
+  auth: false,
+});
 interface DialogData {
   imagen: string;
   message: string;
@@ -192,9 +207,6 @@ interface DialogDataFinish {
   imagen: string;
   title: string;
 }
-definePageMeta({
-  auth: false,
-});
 
 const exit: DialogData = {
   imagen: '/icons/exit-tour.svg',
@@ -210,9 +222,6 @@ const showInfo = ref(false);
 const dialogExit = useConfirmDialog();
 const dialogFinish = useConfirmDialog();
 
-const currentStep = ref(0);
-// const currentStepIndex = ref(0);
-
 function formatDateTime(dateString: string) {
   const date = new Date(dateString);
   return date.toLocaleString('es-ES', {
@@ -225,7 +234,7 @@ function formatDateTime(dateString: string) {
   });
 }
 
-const goToNextStep = () => {
+/* const goToNextStep = () => {
   if (
     tour.value
     && Array.isArray(tour.value.propertiesData)
@@ -233,9 +242,5 @@ const goToNextStep = () => {
   ) {
     currentStep.value++;
   }
-};
-const currentProperty = computed(() => {
-  if (!tour.value) return null;
-  return tour.value.propertiesData[currentStep.value];
-});
+}; */
 </script>

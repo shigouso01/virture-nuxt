@@ -1,6 +1,12 @@
 <script setup lang="ts">
+// import { useConfirmDialog } from '@vueuse/core';
+import DialogAccept from '../components/AlertModal.vue';
+
 const feedback = ref('');
 const selected = ref('');
+const showDialog = ref(false);
+const showDialogCanceled = ref(false);
+
 // const open = ref(false);
 
 const props = defineProps({
@@ -9,6 +15,40 @@ const props = defineProps({
 
 const emit = defineEmits(['next-step-button', 'update:modelValue']);
 
+interface Dialog {
+  image: string;
+  title: string;
+  message: string;
+}
+
+const accept: Dialog = {
+  image: '/icons/validation.svg',
+  title: '!Bien hecho!',
+  message: 'Se han guardado los cambios',
+};
+const canceled: Dialog = {
+  image: '/icons/',
+  title: 'Datos incompletos',
+  message: 'Por favor ingresa todos los campos antes de continuar',
+};
+// const dialogAccept = useConfirmDialog();
+const handleClick = () => {
+  if (!selected.value || !feedback.value.trim()) {
+    showDialogCanceled.value = true;
+    return;
+  }
+  emit('next-step-button');
+
+  open.value = false;
+  showDialog.value = true;
+
+  feedback.value = '';
+  selected.value = '';
+  /* setTimeout(() => {
+    showDialog.value = false;
+  }, 8000); */
+};
+
 const open = ref(props.modelValue);
 watch(() => props.modelValue, (val) => {
   open.value = val;
@@ -16,10 +56,6 @@ watch(() => props.modelValue, (val) => {
 watch(open, (val) => {
   emit('update:modelValue', val);
 });
-const handleClick = () => {
-  emit('next-step-button');
-  // open.value = false;
-};
 </script>
 
 <template>
@@ -33,7 +69,6 @@ const handleClick = () => {
   >
     <UButton
       class="px-4 w-fit h-10 text-sm"
-      @click="handleClick"
     >
       <span class="flex gap-2 pl-3 pr-3">
         <span>siguiente</span>
@@ -113,19 +148,33 @@ const handleClick = () => {
           v-model="feedback"
           placeholder="En mi experiencia..."
           class="w-full border border-gray-300 dark:border-gray-600 rounded-md p-2 resize-none focus:outline-none focus:ring-2 focus:ring-purple-500"
-          rows="3"
+          rows="4"
         />
 
         <!-- Botón -->
         <button
           class="bg-purple-600 hover:bg-purple-700 text-white font-semibold px-4 py-2 rounded-md w-full"
-          @click="open = false; handleClick()"
+          @click="handleClick()"
         >
           Guardar
         </button>
       </div>
     </template>
   </UModal>
+  <DialogAccept
+    :image="accept.image"
+    :title="accept.title"
+    :message="accept.message"
+    :revealed="showDialog"
+    @cancel="showDialog=false"
+  />
+  <DialogAccept
+    :image="canceled.image"
+    :title="canceled.title"
+    :message="canceled.message"
+    :revealed="showDialogCanceled"
+    @cancel="showDialogCanceled=false"
+  />
 </template>
 
 <style scoped>

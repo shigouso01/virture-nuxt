@@ -130,16 +130,21 @@ const columns: TableColumn<Properties>[] = [
 <template>
   <div class="flex flex-col gap-3">
     <div>
-      <h2 class="text-xl md:text-3xl font-semibold mb-1">
-        Historial → propiedades del recorrido {{ title }}
-      </h2>
-      <h3 class="md:text-md font-normal mb-1 text-sm">
+      <div class="inline-flex mb-2 gap-1">
+        <h2 class="text-xl md:text-3xl font-semibold">
+          Historial → propiedades del recorrido
+        </h2>
+        <h2 class="text-xl md:text-3xl font-semibold text-[var(--color-virture-400)]">
+          {{ title }}
+        </h2>
+      </div>
+      <h3 class="text-lg font-normal mb-1 ">
         Consulta aqui todas las propiedades del recorrido, junto con su hora, fecha y retroalimentación correspondiente
       </h3>
     </div>
-    <div>
+    <div class="mb-3">
       <div>
-        <h3 class="text-md font-normal mb-2">
+        <h3 class="text-lg font-normal mb-2">
           Prospecto
         </h3>
         <div class="flex flex-row gap-3">
@@ -161,10 +166,10 @@ const columns: TableColumn<Properties>[] = [
           </NuxtImg>
 
           <div>
-            <h4 class="text-sm font-semibold">
+            <h4 class="text-md font-semibold">
               Susana Ramirez
             </h4>
-            <h4 class="text-sm font-normal">
+            <h4 class="text-md font-normal">
               susana@gmail.com
             </h4>
           </div>
@@ -200,13 +205,12 @@ const columns: TableColumn<Properties>[] = [
     </section>
     <div>
       <UButton
+        label="Regresar"
+        color="neutral"
+        variant="outline"
+        class="flex justify-center w-40 h-8 mb-2 mt-8 rounded-[6px] px-4 xl:w-44 xl:h-10"
         to="/tourHistory"
-        class="hover:text-white dark:text-white light:text-black light:bg-transparent border-1 border-black hover:bg-purple-800 focus:ring-3 focus:ring-purple-100 font-medium rounded-sm text-sm px-6 py-2.5 mb-2 dark:bg-purple-600 dark:hover:bg-purple-700 dark:focus:ring-purple-900"
-      >
-        <span class="flex items-center gap-2">
-          <span>regresar</span>
-        </span>
-      </UButton>
+      />
     </div>
   </div>
 </template>

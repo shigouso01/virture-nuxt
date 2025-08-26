@@ -18,9 +18,12 @@ export const useTourDetail = (id: string) => {
 
   onMounted(async () => {
     status.value = 'loading';
-    tour.value = await getTourById(id) as unknown as TourDetail;
+    const data = await getTourById(id) as Tour;
+    tour.value = {
+      ...data,
+      propertiesData: data.propertiesData as PropertyDataDetail[],
+    };
     status.value = 'success';
-    // propertyStatus.value = tour.value.propertiesData.map((item) => ({
   });
 
   return {

@@ -3,8 +3,8 @@ definePageMeta({
   auth: false,
 });
 
-const navigateToNew = async () => {
-  await navigateTo('/new-tour');
+const navigateToNew = async (id: string) => {
+  await navigateTo(`${id}/new-tour`);
 };
 </script>
 
@@ -16,7 +16,15 @@ const navigateToNew = async () => {
       </p>
     </div>
 
-    <PropertiesTable />
+    <section class="pb-4 h-full flex flex-col">
+      <PropertiesFilters />
+
+      <div
+        class="flex-1"
+      >
+        <PropertiesTable />
+      </div>
+    </section>
 
     <div class="flex justify-between items-center">
       <UButton
@@ -24,7 +32,7 @@ const navigateToNew = async () => {
         color="neutral"
         variant="outline"
         class="flex justify-center w-40 h-8 mb-2 mt-4 rounded-[6px] px-4 xl:w-44 xl:h-10"
-        @click="navigateToNew"
+        @click="navigateToNew('ij')"
       />
 
       <UButton

@@ -1,3 +1,4 @@
+// import { orderByPriority } from 'firebase/database';
 import type Tour from '../types/tours';
 import type { Status } from '~/types/global';
 
@@ -21,7 +22,7 @@ export const useToursStore = defineStore('tours', () => {
     }
   };
 
-  const getTourById = async (id: string) => {
+  const getTourById = async (id: string) => { // yo hice este para el post
     const { getPropertyById } = usePropertiesStore();
     const data = await $virtureApiAuthFetch<Tour>(`tours/get-tour/${id}`);
 
@@ -36,12 +37,25 @@ export const useToursStore = defineStore('tours', () => {
 
     return { ...data, propertiesData };
   };
-
+  const postTourId = async (id: string) => {
+    const { getPropertyById } = usePropertiesStore();
+    const data = await $virtureApiAuthFetch(`tours/${id}/add-property/data`, {
+      method: 'POST',
+      headers: {
+        'x-workspace-identifier': '65d7a475abc4c71e14dee693',
+      },
+      body: {
+        position,
+        propertyId,
+      },
+    });
+  };
   // output
   return {
     status,
     getTours,
     getTourById,
+    postTourId,
     tours,
   };
 });

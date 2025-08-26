@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { useToursStore } from '../../composable/tours';
-import { useTourDetail } from '../../composable/UseTourDetail';
+import { useToursStore } from '../../composables/tours';
+import { useTourDetail } from '../../composables/UseTourDetail';
 
 definePageMeta({
   auth: false,
@@ -156,7 +156,7 @@ const navigateBack = async () => {
 </script>
 
 <template>
-  <section class="flex flex-col gap-6 p-6">
+  <section class="flex flex-col gap-6 pt-2">
     <div class="flex flex-col xl:flex-row xl:justify-between xl:items-center gap-4">
       <div class="flex flex-col gap-3 xl:flex-row xl:items-center">
         <p class="text-3xl font-semibold">
@@ -166,7 +166,7 @@ const navigateBack = async () => {
           trailing-icon="i-tabler-pencil"
           placeholder="Nombre del recorrido"
           size="md"
-          class="text-xl font-semibold w-64"
+          class="text-xl font-semibold max-w-sm"
         />
       </div>
 
@@ -187,7 +187,7 @@ const navigateBack = async () => {
       Propiedades del recorrido
     </h3>
     <!-- CARDS CON DRAG & DROP PARA NUXT: -->
-    <div class="flex overflow-x-auto scroll-smooth scrollbar-thin scrollbar-track-transparent scrollbar-thumb-gray-300 hover:scrollbar-thumb-gray-400 gap-4 pb-2">
+    <div class="flex overflow-x-auto scroll-smooth scrollbar-thin scrollbar-track-transparent scrollbar-thumb-gray-300 hover:scrollbar-thumb-gray-400 gap-8 pt-3">
       <div
         v-for="(item, index) in allItems"
         :key="`card-${item._id}`"

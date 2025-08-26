@@ -86,7 +86,7 @@
         </span>
       </UButton>
     </div>
-    <div class="max-h-[300px] overflow-y-auto overflow-x-hidden pr-2 scrollbar-thin">
+    <div class="max-h-[500px] overflow-y-auto overflow-x-hidden pr-2 scrollbar-thin">
       <div class="flex flex-col gap-4">
         <div
           v-for="(item, index) in allItems"
@@ -198,10 +198,10 @@
 import { ref, onMounted, resolveComponent } from 'vue';
 import { useConfirmDialog } from '@vueuse/core';
 import type { DropdownMenuItem } from '@nuxt/ui';
-import { useToursStore } from '../../composable/tours';
+import { useToursStore } from '../../composables/tours';
 import loadingTour from '../../components/loadingTourHome.vue';
 import ModalDelete from '../../components/ModalMessage.vue';
-import { useTourDetail } from '../../composable/UseTourDetail';
+import { useTourDetail } from '../../composables/UseTourDetail';
 // import ModalModificar from '../components/ModalModificar.vue';
 
 const route = useRoute();
@@ -254,7 +254,7 @@ const alertDelete: DialogData = {
 }; */
 
 const alertValidate: DialogData = {
-  imagen: '/icons/edit.svg',
+  imagen: '/icons/.svg',
   title: '¡Editado correctamente!',
   message: 'Los cambios se guardaron con éxito',
 

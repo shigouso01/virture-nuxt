@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { useToursStore } from '../composable/tours';
+import { useToursStore } from '../composables/tours';
 import loadingTour from '../components/loadingTourHome.vue';
 
 // const route = useRoute();
@@ -56,7 +56,7 @@ const navigateToNewTour = async (id: string) => {
 
   <section
     v-else
-    class="flex flex-col gap-6 p-6"
+    class="flex flex-col gap-6 pt-2"
   >
     <div class="flex justify-between items-center">
       <p class="text-2xl font-semibold xl:text-3xl">
@@ -95,10 +95,10 @@ const navigateToNewTour = async (id: string) => {
         arrows
         :items="filteredItems"
         :ui="{
-          item: 'min-w-auto max-w-auto  basis-1/3 shrink-0 gap-2',
+          item: 'min-w-auto max-w-auto basis-1/4 shrink-0 gap-2',
         }"
       >
-        <UCard class="h-full border border-gray-200 hover:border-gray-300 transition-all duration-200">
+        <UCard class="h-full w-[350px] border border-gray-200 hover:border-gray-300 transition-all duration-200">
           <template #header>
             <div class="relative flex justify-center items-center w-full h-32 bg-gradient-to-br from-gray-50 to-gray-100">
               <img
