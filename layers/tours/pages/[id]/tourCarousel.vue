@@ -20,13 +20,13 @@
         </span>
       </UButton>
     </div>
-    <div class="grid md:grid-cols-3 gap-10">
-      <div class="w-fit h-[300px] md:h-[530px] overflow-auto md:overflow-y-auto rounded-lg p-3 gap-6">
+    <div class="grid md:grid-cols-3 gap-8">
+      <div class="w-full h-[300px] md:h-[530px] overflow-auto md:overflow-y-auto rounded-lg gap-6">
         <UStepper
           v-model="currentStep"
           :disabled="true"
-          class="w-full"
-          size="md"
+          class="w-fit"
+          size="lg"
           orientation="vertical"
           :items="tour?.propertiesData.map((p, index) => ({ //el '?' en caso de que sea null no ejecuta la siguiente funcion
             title: p.property.name,
